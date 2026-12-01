@@ -23,7 +23,7 @@ tesseract --help
 tesseract --list-langs
 ```
 
-If missing, identify the native package manager and confirm installation permission, including privilege requirements and language packs. Use official distribution packages or documented installers; don't assume a package name works across systems. Never run an unrequested system upgrade or bypass privilege restrictions.
+If `tesseract` is missing, share the [upstream Tesseract repository](https://github.com/tesseract-ocr/tesseract) and its [platform installation guide](https://tesseract-ocr.github.io/tessdoc/Installation.html). Offer to install it when the task requires execution. For macOS with Homebrew, use `brew install tesseract`. For Ubuntu, use `sudo apt install tesseract-ocr`. On other systems, follow the platform guide. Confirm installation permission, including any required privileges and language packs.
 
 After installation, rerun version and language checks. Map requested languages to actual installed codes; combine only needed languages, such as `eng+uzb`. Ask before installing missing packs. Do not silently substitute English or promise automatic language detection.
 

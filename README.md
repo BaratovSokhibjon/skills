@@ -15,6 +15,7 @@ Agent skills marketplace. All skills live in `skills/`.
 | `wayfinder` | Map big work as decision tickets, resolve one at a time |
 | `voxcpm` | Set up the VoxCPM CLI for speech generation, voice design, and cloning |
 | `tesseract` | Install, run, and troubleshoot image OCR with the Tesseract CLI |
+| `linear-cli` | Work with Linear issues, projects, and more using the Linear CLI |
 
 ## Install
 
@@ -32,6 +33,8 @@ npx skills add BaratovSokhibjon/skills -a codex
 ```
 
 Use `-g` with the skills CLI for global install.
+
+The marketplace installs skill instructions. The `linear-cli`, `voxcpm`, and `tesseract` skills include setup steps for their separate CLI tools.
 
 ## Maintain
 
