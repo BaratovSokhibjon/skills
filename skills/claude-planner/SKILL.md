@@ -29,6 +29,7 @@ Before each task, check this plugin's installed skills and load only those match
 | `write-like-sokhibjon` | Drafting messages the owner will send in their own voice |
 | `voxcpm` | Setting up or using VoxCPM CLI speech generation or voice cloning |
 | `tesseract` | Installing, running, or troubleshooting image OCR with Tesseract |
+| `linear-cli` | Working with Linear issues, projects, or other Linear data through the CLI |
 
 Use the host's skill loader or installed `SKILL.md`; apply its plugin namespace when required. Read instructions, not just descriptions. Don't load the whole catalog upfront or reimplement a matching skill. Pass relevant skill names to helpers and verify they can access them; otherwise provide the necessary instructions within data-sharing limits. If a skill is unavailable, say so and use available guidance. Check installed descriptions for new skills; this table is not exhaustive.
 

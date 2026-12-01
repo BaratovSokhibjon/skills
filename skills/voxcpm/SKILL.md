@@ -15,6 +15,8 @@ Do not install packages or download model weights merely to explain usage. Befor
 
 ## Install and check the CLI
 
+If `voxcpm` is missing from PATH, check whether the project's Python environment needs activation. If the package is missing, share the [upstream VoxCPM installation guide](https://github.com/OpenBMB/VoxCPM#installation) and offer to install it in the project's environment when the task requires execution.
+
 The documentation recommends Python 3.10–3.12 (3.10–3.11 most tested) and PyTorch 2.5.0 or newer. CUDA is optional; the documented NVIDIA requirement is CUDA 12.0 or newer. Do not replace an existing PyTorch installation blindly.
 
 Prefer the project's existing environment. For a new environment, use the standard-library route without requiring `uv`:
