@@ -16,6 +16,7 @@ Agent skills marketplace. All skills live in `skills/`.
 | `voxcpm` | Set up the VoxCPM CLI for speech generation, voice design, and cloning |
 | `tesseract` | Install, run, and troubleshoot image OCR with the Tesseract CLI |
 | `linear-cli` | Work with Linear issues, projects, and more using the Linear CLI |
+| `hubstaff-task-timer` | Match current work to a Hubstaff task and track time on macOS |
 
 ## Install
 
