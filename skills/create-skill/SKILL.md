@@ -1,6 +1,6 @@
 ---
 name: create-skill
-description: Turn a repeatable workflow into an agent skill. Interview the user about missing requirements, write the agreed skill, and verify its package and behavior.
+description: Turn a repeatable workflow into an agent skill. Interview the user about missing requirements, write the agreed skill, and verify its package and behavior. For always-on preferences, agent creation, or plugin setup, use the corresponding configuration workflow.
 ---
 
 # Create a reusable skill
@@ -11,7 +11,7 @@ Start from the conversation. Identify the recurring task, when it should trigger
 
 When a consequential detail is missing, ask **one question and wait**. Start with a recent example if the task is vague. Offer choices if that helps. Reuse supplied details, choose reversible defaults, and narrow unrelated jobs with the user. Terse replies call for initiative; a complete brief can go straight to writing.
 
-Summarize the proposed name, purpose, triggers, inputs, output, and boundaries. Confirm once if creation is still awaiting approval. Use the requested destination or repo convention; ask if neither establishes it. Inspect an existing skill before editing.
+Summarize the proposed name, purpose, triggers, inputs, output, and boundaries. Confirm once if creation is still awaiting approval. Use the requested destination or repo convention; ask if neither establishes it. Inspect an existing skill before editing. If a proposed new skill collides with user work, offer a distinct name or ask before replacing it. Short replies do not authorize an overwrite or publication.
 
 ## Write the package
 

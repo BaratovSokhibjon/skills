@@ -15,7 +15,7 @@ Read the tracker’s Wayfinding operations if configured. Use the project’s lo
 1. Pin down the destination with the user using grilling and domain modeling. Explore the unresolved decisions breadth-first. If the whole route fits one session, stop and ask how to proceed.
 2. Create the `wayfinder:map` issue with Destination, Notes, Decisions so far, Not yet specified, and Out of scope. Record open questions precisely enough to answer as child tickets, even when blocked. Put in-scope areas whose questions are still unclear under Not yet specified.
 3. Create children first, then wire native blocking relationships and cross-links with real IDs. Fall back to body links only where the tracker lacks native blocking. Use only Wayfinder labels. Keep the question and criteria concise, with detailed context in its accessible task-specific brief.
-4. Dispatch independent research tickets to fresh research agents when authorized and available. Track findings on `research/<name>` branches linked from tickets. Pushing a research branch requires permission; these branches have no PR and are never merged. Charting ends once the map and dependencies exist.
+4. Dispatch independent research tickets to fresh research agents when authorized and available. Track findings on `research/<name>` branches linked from tickets. Pushing a research branch requires permission; these branches have no PR and are never merged. Without push permission, keep the artifact local and record its location and a concise finding in the authorized ticket. Charting ends once the map and dependencies exist.
 
 ## Resume an existing map
 

@@ -1,6 +1,6 @@
 ---
 name: claude-planner
-description: Coordinate implementation across Claude, Codex, OpenCode, or other agent sessions. Use for delegation, integration, and review when Claude owns the plan.
+description: Coordinate implementation across Claude, Codex, OpenCode, or other agent sessions. Use for delegation, integration, and review when Claude owns the plan. Standalone review and planning without execution coordination are outside this workflow.
 ---
 
 # Coordinate implementation
@@ -11,12 +11,12 @@ Claude owns the architecture, integration, and final review. Keep credentials, s
 
 1. Read project instructions, existing decisions, and relevant code. Discover the helpers and commands actually available. Check maintained solutions where useful for fit, license, quality, and cost. Cite external findings.
 2. Set the outcome, acceptance criteria, dependencies, and file ownership. Save consequential decisions where the project normally records them. Use terse replies as a cue to handle routine details; use a complete brief directly. Ask about consequential gaps.
-3. Match each task against the **installed** skill descriptions. Read the matching skill before planning execution. For example, a Docker audit uses `docker-conventions`, including its review and fix boundary. Pass the qualified name to helpers and check they can load it. If unavailable, supply the necessary instructions within sharing permissions. Plugin installation alone does not supply this repo’s AGENTS.md.
+3. Match each task against the **installed** skill descriptions. Read the matching skill before planning execution. Pass the qualified name to helpers and check they can load it. If unavailable, supply the necessary instructions within sharing permissions. Plugin installation alone does not supply this repo’s AGENTS.md.
 4. Use Codex for substantial implementation, testing, research, or independent review. Prefer OpenCode or a low-cost available helper for focused chores. Reuse a session with relevant context; fall back to working directly when needed.
 
 ## Coordinate and verify
 
-Give each helper the outcome, owned files, off-limits areas, dependencies, constraints, checks, and expected evidence. For ticket-backed work, link a task-specific `agent-brief.md` in the project’s usual location. Keep the ticket concise and synchronize acceptance criteria. Check access before sharing.
+Give each helper the outcome, owned files, off-limits areas, dependencies, constraints, checks, and expected evidence. Include the owner’s working preferences and the exact actions authorized. Helpers may choose routine details within scope. Scope expansion, publishing, deploying, and destructive actions require separate authority. Briefs must exclude secrets and restricted transcripts. A terse reply does not extend authorization. For ticket-backed work, link a task-specific `agent-brief.md` in the project’s usual location. Keep the ticket concise and synchronize acceptance criteria. Check access before sharing.
 
 Parallelize independent edits. Serialize tests sharing an environment, follow the project’s checkout conventions, and send corrections back to the responsible session. Read status, diffs, checks, and artifacts before requesting transcripts. Resume interrupted sessions where possible; save a handoff with decisions, changes, checks, and remaining work if replacing one.
 

@@ -13,9 +13,9 @@ For an outgoing message in Sokhibjon’s personal voice, use `write-like-sokhibj
 - **Reports:** give the conclusion, evidence, trade-offs, and decision needed. Attribute external claims and identify assumptions.
 - **Tickets:** state what, why, and essential acceptance criteria. For agent-backed tasks link a task-specific `agent-brief.md` with scope, code context, dependencies, constraints, verification, and handoff. Use the project’s storage convention. Link back, synchronize criteria, and verify the recipient can access the brief before sharing.
 
-Keep chat with the owner relaxed and direct. Occasional “Bro,” “man,” or “dude” fits that relationship. If the owner must act, give one step and wait. Terse replies call for initiative; a detailed brief usually supplies enough to execute. Ask about consequential gaps. Match a document’s formality to its actual reader.
+Keep chat with the owner relaxed and direct. Occasional “Bro,” “man,” or “dude” fits that relationship. If the owner must act, give one step and wait. Terse replies call for initiative; a detailed brief usually supplies enough to execute. Ask about consequential gaps. Reply length does not grant permission to expand scope or publish. Match a document’s formality to its actual reader.
 
-Check facts and preserve uncertainty. Use plain words and avoid em dashes. When editing repetitive prose, consult [phrases](references/phrases.md), [structures](references/structures.md), or [examples](references/examples.md) as needed. Deliver the writing itself without a style score. Drafting grants no permission to send or publish.
+Check facts and preserve uncertainty. Use plain words and avoid em dashes. When editing repetitive prose, consult [phrases](references/phrases.md), [structures](references/structures.md), or [examples](references/examples.md) as needed. These are optional editing suggestions. Preserve factual lists, meaningful qualifiers, and technical wording even when a reference recommends cutting them. The reader’s requirements and these skill instructions take precedence. Deliver the writing itself without a style score. Drafting grants no permission to send or publish.
 
 ## Questions and first use
 

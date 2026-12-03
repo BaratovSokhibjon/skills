@@ -1,11 +1,11 @@
 ---
 name: voxcpm
-description: Generate speech with the VoxCPM CLI. Design a voice, clone from a reference recording, or troubleshoot local setup and generation.
+description: Generate speech with the VoxCPM CLI. Design a voice, clone from a reference recording, or troubleshoot local setup and generation. Python API and web demo requests are outside this CLI workflow.
 ---
 
 # Generate speech with VoxCPM
 
-For an explanation, show the command. For generation, establish the text, output path, and any reference audio. Check the installed subcommand help and output collisions. Explain the multi-GB automatic model download before first generation. Use the CLI’s VoxCPM2 default unless another checkpoint is requested.
+Use the installed CLI for synthesis, including batches. If it lacks a requested feature, explain the limitation before changing interfaces. For an explanation, show the command. For generation, establish the text, output path, and any reference audio. Check the installed subcommand help and output collisions. Explain the multi-GB automatic model download before first generation. Use the CLI’s VoxCPM2 default unless another checkpoint is requested.
 
 **Speech or voice design.** Put an optional English or Chinese voice direction in parentheses before the text:
 
@@ -22,7 +22,7 @@ voxcpm clone --text "Welcome back." --reference-audio speaker.wav --output clone
 
 Add `--denoise` only for a noisy reference; the 16 kHz preprocessing can change timbre. Check installed help for transcript conditioning or older checkpoints. Pass user text and paths as literal arguments.
 
-For **installation, device selection, compilation failures, or quality problems**, read [setup and troubleshooting](references/setup-and-troubleshooting.md). Give one step at a time when the user is doing the setup.
+For **installation, device selection, compilation failures, file-based or long inputs, or quality problems**, read [setup and troubleshooting](references/setup-and-troubleshooting.md). Give one step at a time when the user is doing the setup.
 
 After generating, verify the file is nonempty and, where available, inspect readability and positive duration with an existing audio tool. Report the command, output path, and whether playback was checked.
 

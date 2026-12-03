@@ -61,5 +61,29 @@
     "prompt": "We already know the implementation. Explain how to calculate the median of a list.",
     "expected": null,
     "held_out": true
+  },
+  {
+    "prompt": "Extract text from a 60-page scanned PDF.",
+    "expected": null
+  },
+  {
+    "prompt": "Install Docker Desktop on my Mac.",
+    "expected": null
+  },
+  {
+    "prompt": "Write a Kubernetes deployment manifest for my existing image.",
+    "expected": null
+  },
+  {
+    "prompt": "Show me the VoxCPM Python API for my notebook.",
+    "expected": null
+  },
+  {
+    "prompt": "Make this an always-on instruction for every conversation.",
+    "expected": null
+  },
+  {
+    "prompt": "Review this two-line arithmetic fix yourself.",
+    "expected": null
   }
 ]
