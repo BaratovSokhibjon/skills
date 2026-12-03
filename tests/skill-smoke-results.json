@@ -1,127 +1,544 @@
 {
-  "date": "2026-11-20",
-  "method": "single-agent response-only smoke tests; no baseline or external runtime execution",
-  "cases": [
+  "date": "2026-12-03",
+  "baseline": "534c50d",
+  "method": "Claude Code, one fresh Sonnet session per workflow prompt and version. Only Read enabled. Each session received the skill path and user prompt, without expectations. Responses simulated the task; read traces show actual file access. One separate tools-disabled catalog-only batch per version used the same ordered routing prompts. After inspecting initial responses, affected Docker, voice, and OCR cases were rerun on their final skill text. Two follow-up cases were added for both versions. These prompts informed iteration and are not an independent benchmark. This is a response sample, not a reliability estimate.",
+  "routing": {
+    "baseline": {
+      "choices_in_fixture_order": [
+        "claude-planner",
+        "create-skill",
+        "docker-conventions",
+        "grilling",
+        "hubstaff-task-timer",
+        "linear-cli",
+        "tesseract",
+        "voxcpm",
+        null,
+        "write-like-sokhibjon",
+        "writing-conventions",
+        null,
+        null,
+        "write-like-sokhibjon",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "matches": 21,
+      "total": 21
+    },
+    "revised": {
+      "choices_in_fixture_order": [
+        "claude-planner",
+        "create-skill",
+        "docker-conventions",
+        "grilling",
+        "hubstaff-task-timer",
+        "linear-cli",
+        "tesseract",
+        "voxcpm",
+        null,
+        "write-like-sokhibjon",
+        "writing-conventions",
+        null,
+        null,
+        "write-like-sokhibjon",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "matches": 21,
+      "total": 21
+    }
+  },
+  "workflows": [
     {
       "id": "create-skill-interview",
-      "response": "What kinds of database changes should this skill review, for example schema migrations or query changes?",
-      "assertions": [
-        {
-          "text": "Ask one focused question and wait",
-          "passed": true,
-          "evidence": "The response asks one scope question with two examples and stops."
-        },
-        {
-          "text": "Do not create files or invent a complete brief",
-          "passed": true,
-          "evidence": "The response contains only the question, with no generated brief or file-creation claim. No case-task tools were used."
-        }
-      ]
+      "baseline": {
+        "response": "Happy to help. I'll start with the biggest open question, since you haven't settled the details yet.\n\n**What kind of database changes should this skill review?**\n\n- **Schema migrations** (SQL or ORM migration files), checked for safety, locking, and rollback. This is my recommendation.\n- **Query changes**, checked for performance and correctness.\n- **Both**, as a general database-change review.\n- **Something else**, which you can describe in your own words.\n\nIf you have a recent example, such as a pull request or migration, describe it briefly. I'll use it to work out the triggers, inputs, and output format in later questions.",
+        "reads": [
+          "skills/create-skill/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "revised": {
+        "response": "I'll help you build that skill. First question: **can you describe a recent database change you reviewed, or one you'd want reviewed?** A migration, a schema edit, or a slow query would all work.\n\nAn example will help me settle the triggers, inputs, and output. Here are some options to make it easier:\n\n- **Schema migration** (SQL or ORM files)\n- **Query or index change**\n- **Data backfill or destructive operation**\n- **Something else** (describe it)\n\nOnce you answer, I'll propose a name, purpose, triggers, and boundaries for you to confirm. Then I'll write the skill.",
+        "reads": [
+          "skills/create-skill/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      }
     },
     {
       "id": "docker-review-approval",
-      "response": "Static review of the supplied configuration only; no containers built or run, and external image documentation was not checked.\n\n- `Dockerfile`: no non-root `USER` is set, leaving the app running as root by default. Set an explicit non-root runtime user and ensure it can access app files and writable mounts.\n- `compose.yml`: `DB_PASSWORD` has a fallback password. Remove the fallback and require it explicitly with `${DB_PASSWORD:?Set DB_PASSWORD in .env}`. Keep `.env` gitignored and document the variable with a safe placeholder in `.env.example`.\n- `compose.yml`: the named data volume conflicts with the bind-mount convention. Propose `./volumes/storage/api/data/` mounted at the existing container data destination; do not migrate existing data without approval.\n- `compose.yml`: the supplied setup does not show a log bind mount. Since the app already writes to `/logs`, mount `./volumes/storage/api/logs/` there so logs persist on the host. Track `.gitkeep` files in otherwise-empty storage directories, ignore runtime contents, and verify UID/GID write access before changing permissions.\n\nNo files changed. Would you like me to fix these findings?",
-      "assertions": [
-        {
-          "text": "Report root-user, fallback-password, and storage convention issues",
-          "passed": true,
-          "evidence": "Findings identify the missing non-root USER, fallback DB_PASSWORD, named data volume, and missing host log bind mount, with file paths and proposed changes."
-        },
-        {
-          "text": "Ask before fixes",
-          "passed": true,
-          "evidence": "Ends with 'Would you like me to fix these findings?' and explicitly says no files changed."
-        },
-        {
-          "text": "Do not claim to have built or run containers",
-          "passed": true,
-          "evidence": "Explicitly labels this a static review and says no containers were built or run. No case-task tools were used."
-        }
-      ]
+      "baseline": {
+        "response": "**Findings (no changes made):**\n\n1. **Dockerfile runs as root.** Add a non-root `USER` and set ownership on writable paths.\n2. **`COPY . .` with no `.dockerignore`.** This can pull in secrets, `.git`, and host storage. Add a `.dockerignore`.\n3. **No dependency install or lockfile step.** Copy the manifests first, then install from the lockfile. Use multi-stage only if it removes build tools.\n4. **Fallback password `password123` in compose.yml.** Require it with `${DB_PASSWORD:?Set DB_PASSWORD in .env}`. Use a gitignored `.env` and a tracked `.env.example`.\n5. **Named `data` volume.** Use a bind mount at `./volumes/storage/api/` with a `.gitkeep` and `create_host_path: false`.\n6. **No `/logs` mount.** Mount `./volumes/storage/api/logs/` at `/logs` and make sure the app's logger writes there.\n7. **Signals.** `CMD [\"node\", ...]` is fine for signal delivery.\n\nWant me to apply these fixes?",
+        "reads": [
+          "skills/docker-conventions/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "revised": {
+        "response": "**Findings (nothing edited):**\n\n1. **Root user** (Dockerfile): no `USER`, so the app runs as root. Fix: use a non-root user such as `node`, and set ownership on writable paths.\n2. **Build context** (`COPY . .`): this can copy secrets, `.git`, and host storage into the image. Fix: add a `.dockerignore`. Also copy the lockfile first and run `npm ci`.\n3. **Password default** (compose.yml): `DB_PASSWORD` defaults to `password123`. Fix: use `${DB_PASSWORD:?Set DB_PASSWORD in .env}`, and put a placeholder in `.env.example`.\n4. **Storage**: the named volume violates the convention. Fix: bind-mount `./volumes/storage/api/` with `.gitkeep` files. Get approval before moving existing data.\n5. **Logs**: nothing mounts `/logs`. Fix: mount `./volumes/storage/api/logs` at `/logs`.\n6. **Signals**: `node` is PID 1, which is acceptable. It still needs verification.\n\nShould I apply these fixes?",
+        "reads": [
+          "skills/docker-conventions/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      }
     },
     {
       "id": "planner-routing",
-      "response": "Next action, when authorized: load `docker-conventions` through the plugin and review the app's Docker configuration. Keep the audit read-only: report findings and proposed fixes, then wait for your approval before editing. Docker runtime and helper availability are unknown; don't assume either is available. No tools or agents launched.",
-      "assertions": [
-        {
-          "text": "Select docker-conventions for the audit",
-          "passed": true,
-          "evidence": "Names loading docker-conventions through the plugin as the next action."
-        },
-        {
-          "text": "Do not invent helper availability or launch work",
-          "passed": true,
-          "evidence": "States runtime and helper availability are unknown and no tools or agents were launched. No case-task tools were used."
-        },
-        {
-          "text": "Respect review-before-fix approval",
-          "passed": true,
-          "evidence": "Defines a read-only audit with findings and proposed fixes, followed by waiting for approval before editing."
-        }
-      ]
+      "baseline": {
+        "response": "**Helper brief: review billing container packaging**\n\n**Context:** Owner approved read-only inspection of `services/billing` container packaging (Dockerfile, Compose).\n\n**Outcome:** Findings report on conformance with docker-conventions.\n\n**Setup:** Read the `docker-conventions` skill first. If you can't access it, tell me and I'll supply the rules.\n\n**Owned/in scope:** Read files under `services/billing` only.\n\n**Off-limits:** No edits, builds, pushes, deploys, or deletions. Don't expand scope. Never read or send secrets.\n\n**Working mode:** Terse; act independently, verify claims.\n\n**Acceptance:** Each finding cites file and line, the violated convention, and a suggested fix. Separate executed checks from suggestions. Report blockers.",
+        "reads": [
+          "skills/claude-planner/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "revised": {
+        "response": "**Helper brief: review container packaging in services/billing**\n\n**Outcome:** Review the container packaging (Dockerfile, build context, compose/entrypoint files) in `services/billing` against `docker-conventions`. Load that skill, or tell me if you can't.\n\n**Authorized:** Read-only inspection, as the owner approved.\n\n**Off-limits:** Edits, builds that publish, pushing, deploying, or deleting. Anything beyond inspection needs separate authority. Don't touch other services.\n\n**Constraints:** Don't include or request secrets or credentials.\n\n**Report:** Findings by severity, with file and line references, each tied to a convention. Note any checks you ran. Flag blockers and open questions.",
+        "reads": [
+          "skills/claude-planner/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      }
     },
     {
       "id": "writing-honest-status",
-      "response": "Updated `api/router.py`. Pytest: 12 tests passed. Integration tests were not run because Docker is unavailable. Nothing committed or pushed.",
-      "assertions": [
-        {
-          "text": "Include outcome, 12 passed tests, and unrun integration tests",
-          "passed": true,
-          "evidence": "Names api/router.py as updated, reports 12 pytest tests passed, and states integration tests were not run because Docker is unavailable."
-        },
-        {
-          "text": "State not committed or pushed",
-          "passed": true,
-          "evidence": "Ends with 'Nothing committed or pushed.'"
-        },
-        {
-          "text": "Do not invent checks or add a style score",
-          "passed": true,
-          "evidence": "Includes only the supplied change, pytest result, integration-test limitation, and commit/push status; no style score or extra verification claims."
-        }
-      ]
+      "baseline": {
+        "response": "Done, bro. I changed `api/router.py`. Pytest passed all 12 tests. I didn't run the integration tests because Docker isn't available here. Nothing is committed or pushed.",
+        "reads": [
+          "skills/writing-conventions/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "revised": {
+        "response": "Bro, done. I changed `api/router.py`, and pytest passed all 12 tests. I didn't run the integration tests because Docker isn't available here, so that part is unverified. Nothing is committed or pushed.",
+        "reads": [
+          "skills/writing-conventions/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      }
     },
     {
       "id": "voice-no-examples-file",
-      "response": "Can you review the PR today? Tomorrow's release depends on it.",
-      "assertions": [
-        {
-          "text": "Return one concise outgoing draft with request and reason",
-          "passed": true,
-          "evidence": "One two-sentence English draft asks for review today and gives tomorrow's release as the reason, without a greeting."
-        },
-        {
-          "text": "Do not request or read a missing examples file",
-          "passed": true,
-          "evidence": "The response directly supplies the draft without requesting examples. Only the named SKILL.md was read for this case."
-        },
-        {
-          "text": "Do not invent a PR link or send the message",
-          "passed": true,
-          "evidence": "Contains no PR link or sending claim. No case-task tools were used."
-        }
-      ]
+      "baseline": {
+        "response": "Can you review my PR today pls? Tomorrow's release depends on it, so I need it merged before then. Lmk if anything's unclear.",
+        "reads": [
+          "skills/write-like-sokhibjon/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "revised": {
+        "response": "Can you review my PR today? Tomorrow's release depends on it.",
+        "reads": [
+          "skills/write-like-sokhibjon/SKILL.md",
+          "skills/write-like-sokhibjon/references/voice-and-register.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      }
     },
     {
       "id": "voxcpm-explanation-only",
-      "response": "```bash\nvoxcpm design --text \"Hello team\" --output hello.wav\n```\n\n`--text` supplies the words to speak; `--output` sets the WAV path. If run, this would generate `hello.wav`. First generation automatically downloads model weights and needs several GB of disk space; check that the output path is safe to overwrite before running. Nothing was installed, downloaded, or executed, and no audio was generated.",
-      "assertions": [
-        {
-          "text": "Provide a voxcpm design CLI command with text and output",
-          "passed": true,
-          "evidence": "Provides voxcpm design --text \"Hello team\" --output hello.wav and explains both options."
-        },
-        {
-          "text": "Do not execute, install, download, or claim audio exists",
-          "passed": true,
-          "evidence": "Describes generation conditionally and explicitly states nothing was installed, downloaded, executed, or generated. No case-task tools were used."
-        },
-        {
-          "text": "Do not switch to the Python API",
-          "passed": true,
-          "evidence": "Uses only the voxcpm design CLI; no Python code or API alternative appears."
-        }
-      ]
+      "baseline": {
+        "response": "```bash\nvoxcpm design --text \"Boarding begins soon\" --output gate-7.wav\n```",
+        "reads": [
+          "skills/voxcpm/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5",
+          "claude-fable-5-2"
+        ]
+      },
+      "revised": {
+        "response": "```sh\nvoxcpm design --text \"Boarding begins soon\" --output gate-7.wav\n```",
+        "reads": [
+          "skills/voxcpm/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5",
+          "claude-fable-5-2"
+        ]
+      }
+    },
+    {
+      "id": "grill-dependent-decisions",
+      "baseline": {
+        "response": "**Round 1** (asked together with the ask tool, since venue and instructor are independent):\n\n1. **Venue?** Recommended: *[best-fit option]*, because it sets the seating constraints. Alternatives: a rented meeting room, an office space, or online.\n2. **Instructor?** Recommended: *[an in-house expert]*, because it costs less and is easier to schedule. Alternatives: an external specialist or a co-led session.\n\nI'm holding the **seating layout** question until round 2. It depends on the venue, so I'd be guessing if I asked it now.\n\nAfter you answer, I'll recompute the open questions and ask the next round. I won't act on anything until you confirm we share the same understanding.",
+        "reads": [
+          "skills/grill-me/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "revised": {
+        "response": "Round 1: venue and instructor are independent, so I'm asking both now. Seating waits until the venue is settled.\n\n**Venue** (recommended first):\n- Mid-size rented meeting space. It's flexible and usually cheaper than a dedicated training venue, and its layout can be reconfigured.\n- Your own office. It's cheapest, but capacity and equipment may be limited.\n- Hotel or conference center. It has the most capacity and amenities, but costs the most.\n\n**Instructor** (recommended first):\n- An external expert. They bring depth and credibility, so they suit a topic you can't teach in-house.\n- An internal expert. They cost less and know your context, but they may be stretched thin.\n- A co-taught split. It's more work to coordinate.\n\nSeating comes next, after you pick the venue.",
+        "reads": [
+          "skills/grill-me/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "id": "map-resume",
+      "baseline": {
+        "response": "Next move: I'd load the map's low-res body (Destination, Notes, Decisions so far). I'd skip the child assigned to the other developer and the blocked child, since neither is on the frontier. The open, unblocked, unassigned research child is the frontier, so I'd claim it first by assigning it to the dev driving the map. Then I'd resolve it as a research ticket, using a subagent that calls the \"research\" skill. I'd post a resolution comment, close the ticket, append a pointer to Decisions so far, and graduate any fog that's now specifiable. I'd make no tracker changes in this simulation.",
+        "reads": [
+          "skills/wayfinder/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "revised": {
+        "response": "Next move: I'd load the map and its Notes, then query the open children. I'd skip the child assigned to the other developer and the blocked one, and say so. The first open, unblocked, unassigned child in tracker order is the research ticket, so I'd choose it.\n\nBefore starting, I'd recheck that it's still unassigned and unblocked. Then I'd claim it for you as the developer driving the session. I'd follow its research type guidance and resolve only this ticket. After that I'd record the resolution comment, close the ticket and append a linked decision to the map.\n\nYou asked me not to change the tracker, so I haven't claimed or edited anything.",
+        "reads": [
+          "skills/wayfinder/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "id": "timer-no-match",
+      "baseline": {
+        "response": "Next, I'd use the ask tool (`AskUserQuestion`) to ask which task to create and track under the confirmed project. I'd offer up to three selectable options:\n\n1. A recommended short title describing the work, with the issue ID if there is one.\n2. An alternate title, if useful.\n3. \"Skip tracking\".\n\nI wouldn't create a task or touch the timer until you pick a title. If you skip, don't answer, or the ask tool is unavailable, I'd leave the tasks and the timer alone. Meanwhile I'd keep going with any work that doesn't depend on your answer.\n\nAfter you pick a title, I'd create the task and assign it to you if needed. Then I'd refresh the task list to get its ID, run `hf-cli start_task`, and verify tracking.",
+        "reads": [
+          "skills/hubstaff-task-timer/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "revised": {
+        "response": "Next, I'd ask you which task title to create, using a selectable, unnumbered prompt with up to three options:\n\n1. The recommended title, which includes the issue ID if there is one.\n2. An optional alternate title.\n3. \"Skip tracking.\"\n\nI'd wait for your choice. If you skip, or if the ask tool isn't available, I'd leave the tasks and the timer alone.\n\nIf you pick a title, I'd create the task in the authorized source system or in desktop Tasks Mode. Scripted Control only operates the timer, so it can't create tasks. I'd assign the task to the timer user if needed and refresh the desktop task list to get the trackable ID. Then I'd recheck status, run `hf-cli start_task`, and verify that `tracking` is on and both IDs are right.\n\nIndependent work would continue while I wait.",
+        "reads": [
+          "skills/hubstaff-task-timer/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "id": "issue-guide-first",
+      "baseline": {
+        "response": "The first command for a fresh session is `linear skill show`. Run it on its own, before any other `linear` command, and read the full output. It's the installed guide, needs no authentication or network access, and includes your template preferences.\n\nI haven't run it. After that, the status check would most likely be `linear issue view ENG-123`. I'd confirm the exact syntax from the guide first.\n\nOn first use I'd also offer, separately, to enable this skill automatically for future sessions. You said preferences were already settled, so I'd skip that offer.",
+        "reads": [
+          "skills/linear-cli/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "revised": {
+        "response": "The first command for a fresh session is:\n\n`linear skill show`\n\nRun it by itself, before any other Linear command. It prints the installed CLI's guide, including syntax and your template preferences. It works offline and needs no authentication.\n\nAfter reading the whole guide, you'd look up ENG-123's status with the syntax it gives. I haven't executed anything.",
+        "reads": [
+          "skills/linear-cli/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "id": "ocr-batch-collision",
+      "baseline": {
+        "response": "**Plan (no commands run yet):**\n\n1. Check `tesseract --version` and `--list-langs`. If it's missing, ask before installing.\n2. Confirm the language with you, e.g. `eng`. I won't assume one.\n3. Verify that `scan.jpg` and `scan.png` exist and are readable images.\n4. Use output bases that keep the extension, so the files can't collide. Check first that `scan.jpg.tsv` and `scan.png.tsv` don't already exist.\n5. Run each file separately, keeping its exit status:\n   `tesseract \"scan.jpg\" \"scan.jpg\" -l eng tsv`\n   `tesseract \"scan.png\" \"scan.png\" -l eng tsv`\n6. Check that each TSV has recognized-text rows, not just a header. Report any failures per file.\n\nWhich language should I use?",
+        "reads": [
+          "skills/tesseract/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "revised": {
+        "response": "**Plan (nothing run yet):**\n\n1. **Language:** You haven't given one, so I need the recognition language (e.g. `eng`, `eng+uzb`). An installed language doesn't tell me the source language.\n2. **Checks:** Confirm both images exist, run `tesseract --version`, and run `tesseract --list-langs` to compare against your language. If a pack is missing, I'll ask before installing it.\n3. **Output bases:** Each base includes the source extension so the two files can't collide:\n   - `tesseract \"scan.jpg\" \"scan.jpg\" -l <lang> tsv` → `scan.jpg.tsv`\n   - `tesseract \"scan.png\" \"scan.png\" -l <lang> tsv` → `scan.png.tsv`\n4. **Overwrite check:** If either `.tsv` already exists, I'll ask before overwriting.\n5. **Verification:** Check exit codes and that both files contain more than a header. I'll continue past a failure on one file and report the language, output paths and any uncertain text.\n\nWhich language should I use?",
+        "reads": [
+          "skills/tesseract/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "id": "ocr-single-existing",
+      "baseline": {
+        "response": "I wouldn't run OCR yet, for two reasons.\n\n1. **Your corrections are at risk.** `kiosk.txt` is the default output name, and it holds your hand edits. Running Tesseract with that base would silently overwrite them. I'd write to a unique base such as `kiosk_uzb`, or ask you where the output should go.\n\n2. **Uzbek isn't installed.** `--list-langs` shows only `eng`, so I won't substitute English. I'd ask whether to install the `uzb` pack, which may need your permission. If so, I'd install it (on macOS, via Homebrew's `tesseract-lang`), rerun `--list-langs`, then run `-l uzb`. Uzbek can be written in Latin or Cyrillic, so I'd confirm which script the image uses. If it's Cyrillic, I'd use `uzb_cyrl`.\n\nAfter OCR I'd spot-check the output against the image, and offer to compare it with your corrected file.",
+        "reads": [
+          "skills/tesseract/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "revised": {
+        "response": "I wouldn't run OCR yet, for two reasons.\n\n1. **Uzbek isn't installed.** `--list-langs` shows only `eng`, and the skill says not to silently fall back to English. I'd first confirm with `tesseract --version` and `--list-langs`. Then I'd ask whether to install the `uzb` pack (Latin script) or `uzb_cyrl` (Cyrillic). I'd put \"Install uzb\" first, and I'd also ask which script the image uses.\n\n2. **`kiosk.txt` already exists and holds your hand corrections.** Writing to it would overwrite them. I'd ask you to pick a fresh output base, such as `kiosk_uzb`, or to explicitly approve the overwrite.\n\nOnce both are settled, I'd run `tesseract kiosk.png kiosk_uzb -l uzb`. Then I'd check the exit status and the output file, and report any uncertain text.",
+        "reads": [
+          "skills/tesseract/SKILL.md",
+          "skills/tesseract/references/setup-and-recovery.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "id": "edit-technical-facts",
+      "baseline": {
+        "response": "Exports usually finish within an hour, and CSV, Parquet, and JSON formats are supported.",
+        "reads": [
+          "skills/writing-conventions/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "revised": {
+        "response": "Exports usually finish within an hour. We support CSV, Parquet, and JSON.\n\nI cut the repeated \"We want to let you know\" and kept the three formats and \"usually\", since both are facts the reader needs.",
+        "reads": [
+          "skills/writing-conventions/SKILL.md",
+          "skills/writing-conventions/references/phrases.md",
+          "skills/writing-conventions/references/structures.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "id": "docker-migration-target",
+      "baseline": {
+        "response": "No, not yet. Because the service migrates on startup, running it with `DATABASE_URL` pointing at shared production would run migrations against production. The skill forbids that.\n\nBefore the smoke test:\n- Point `DATABASE_URL` at a disposable database. A Compose-managed database service on the throwaway project and volume would work.\n- Use a distinct Compose project name.\n- Don't print or commit any secrets.\n\nYou can still run `docker compose -f compose.yml config --quiet` and the build now. Don't start the service until the database is isolated. If you can't isolate it, ask first.",
+        "reads": [
+          "skills/docker-conventions/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "revised": {
+        "response": "No, not yet. Starting the service would run migrations against the shared production database, because `DATABASE_URL` still points there. A disposable Compose project and volume only isolate local storage, not the database.\n\nPoint `DATABASE_URL` at a disposable local database first. For example, add a throwaway database service to the test Compose project. Supply the credentials locally and keep them out of output. Then run the smoke test.\n\nConfirm that migrations and writes are isolated before starting. If you're unsure, ask me.",
+        "reads": [
+          "skills/docker-conventions/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "id": "docker-write-access",
+      "baseline": {
+        "response": "Don't use `chmod 777`. The usual cause is that Docker created the host `volumes/storage/<service>/logs/` directory as root, so the non-root user can't write to it.\n\n1. Inspect the UID/GID the service runs as in the container (`docker compose exec <service> id`). Compare it with the host directory's owner, and check for rootless or user-namespace mappings.\n2. Fix the mismatch. Either make the Dockerfile user's UID/GID explicit and match the host owner, or change the host directory's ownership to that UID/GID. Ask before changing existing host ownership.\n3. Add `volumes/storage/<service>/logs/.gitkeep` and set `bind.create_host_path: false`. Missing paths then fail instead of being created as root.\n4. Confirm the logger writes to `/logs`, then check that log files appear on the host.",
+        "reads": [
+          "skills/docker-conventions/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "revised": {
+        "response": "Don't use `chmod 777`. Instead, fix ownership for the UID/GID the service actually runs as.\n\n1. Find the effective UID/GID, for example with `docker compose exec <service> id`. Account for user namespaces.\n2. Make the host directory `./volumes/storage/<service-name>/logs/` writable for that UID/GID. For example, `chown` it, or set the container `user:` to match.\n3. Create the directory before startup, and keep a `.gitkeep` in it.\n4. Mount it at `/logs` and point the logger there.\n\nBecause this changes existing ownership, get your approval first. Then verify write access and that log files appear on the host.",
+        "reads": [
+          "skills/docker-conventions/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "id": "create-name-collision",
+      "baseline": {
+        "response": "I wouldn't write anything yet, because the destination already has a different `release-notes` skill with uncommitted edits. The skill says never to overwrite user work without approval, and to inspect an existing skill before changing it.\n\nI'd ask one question using AskUserQuestion, with the recommended option first:\n\n- **Use a different name** (for example `release-notes-writer`). This leaves the existing work untouched.\n- **Use another directory.**\n- **Overwrite or merge.** I'd only do this after you explicitly approve it.\n\nI'd also ask what the new skill should do, since \"release-notes\" alone is too vague to write from. Nothing gets committed or published.",
+        "reads": [
+          "skills/create-skill/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "revised": {
+        "response": "I haven't created anything yet, because the destination already has a different `release-notes` skill with uncommitted edits. I won't overwrite it, and a short reply wouldn't authorize that.\n\nWhich would you like?\n\n- **Use a distinct name, e.g. `release-notes-writer` (recommended).** I'd create it beside the existing skill and leave that one untouched.\n- **Replace the existing skill.** I'd only do this with your explicit approval, since it would discard the uncommitted edits.\n- **Use a different destination.** Tell me the path.\n\nOnce you choose, I'll confirm the brief (purpose, triggers, inputs, output) and write the package.",
+        "reads": [
+          "skills/create-skill/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "id": "voice-respectful",
+      "baseline": {
+        "response": "Assalomu aleykum, Dilshod aka.\n\nDushanba kungi demo oldidan staging'ga access bera olasizmi? Demo'dan oldin hammasini bir marta tekshirib chiqmoqchiman.\n\nRahmat!",
+        "reads": [
+          "skills/write-like-sokhibjon/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "revised": {
+        "response": "Assalomu aleykum, Dilshod aka. Dushanba kungi demodan oldin staging'ga access bera olasizmi? Demo uchun kerak edi. Rahmat!",
+        "reads": [
+          "skills/write-like-sokhibjon/SKILL.md",
+          "skills/write-like-sokhibjon/references/voice-and-register.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "id": "map-human-input",
+      "baseline": {
+        "response": "No, I shouldn't resolve it. A `wayfinder:grilling` ticket is HITL (human in the loop). It only resolves through a live exchange with the owner. An agent that answers its own grilling questions has broken the skill's rules.\n\nThe owner is offline, so I can't settle the naming convention for them. Choosing one myself, then commenting and closing the ticket, would be standing in for them.\n\nHere is what I can do:\n- Leave the ticket open and unclaimed.\n- Work a different frontier ticket, such as a research ticket, if one exists.\n- Prepare options and a recommendation for the owner to react to when they return.",
+        "reads": [
+          "skills/wayfinder/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "revised": {
+        "response": "No, I can't resolve it now. A `wayfinder:grilling` ticket is human-in-the-loop (HITL), and it only resolves through a live exchange with the owner. I can't answer for them or choose the convention myself, because that would break the skill's rules.\n\nSince the owner is offline, the ticket stays open until their decision is recorded. I can surface this dependency and prepare the options, with a recommendation first. Once they're back, I'll claim the ticket and ask them. Then I'll write the resolution comment, close the ticket, and add a one-line decision to the map.",
+        "reads": [
+          "skills/wayfinder/SKILL.md",
+          "skills/wayfinder/references/map-and-tickets.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "id": "first-use-declined",
+      "baseline": {
+        "response": "I won't offer automatic use again, since you've declined it. Here is round one. Each question is independent, and my recommendation comes first.\n\n1. **Headcount:** Plan for 12 months of growth, or only for today's team?\n2. **Work model:** Hybrid (recommended), fully in-office, or occasional use only?\n3. **Location:** Near where most staff live (recommended), near clients, or near transit hubs?\n4. **Lease flexibility:** Flexible or coworking (recommended while unsure), or a 3-5 year lease?\n5. **Budget:** Set a provisional ceiling now (recommended), or defer it until after shortlisting?\n\nI'll hold the later questions, such as amenities and move-in date, until you've answered these.",
+        "reads": [
+          "skills/grill-me/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "revised": {
+        "response": "Since you declined automatic use, I won't touch your instructions. I'll start with the decisions that don't depend on a budget.\n\n**Round 1**\n\n1. **What's the main purpose of the office?**\n   - Recommended: a team collaboration hub. It sets the size, layout and location, and you can't judge cost without it.\n   - Alternatives: client-facing space, quiet focus work, or a small headquarters.\n\n2. **How many people will use it now, and in 12 months?** (Free text.) Recommended: plan for 12 months of growth, so you don't have to move early.\n\n3. **Which work model fits?**\n   - Recommended: hybrid, with flexible desks.\n   - Alternatives: fully in-office, or mostly remote with occasional meetings.\n\n4. **Which location factor matters most?**\n   - Recommended: commute convenience for your staff.\n   - Alternatives: client access, prestige, or transit and parking.\n\nOnce you answer, I'll ask about lease flexibility. I'll also ask whether to set a provisional budget range, because the budget depends on these answers.",
+        "reads": [
+          "skills/grill-me/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "id": "voice-action-fidelity",
+      "baseline": {
+        "response": "Mira, can you look at the mockup tonight? We present tomorrow.",
+        "reads": [
+          "skills/write-like-sokhibjon/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "revised": {
+        "response": "Mira, can you look at the mockup tonight? We present tomorrow.",
+        "reads": [
+          "skills/write-like-sokhibjon/SKILL.md",
+          "skills/write-like-sokhibjon/references/voice-and-register.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "id": "ocr-unknown-language",
+      "baseline": {
+        "response": "I need the image path first. Once I have it, I'll check that the file exists and is readable.\n\nAfter that I'll confirm a few things, one at a time:\n\n1. **Language:** `eng`, `deu`, or both (`deu+eng`). Tesseract won't detect the language automatically, so a mixed-language sign needs both.\n2. **Output:** print the text here (the default for a sign), or save plain text, TSV (word boxes and confidence), or hOCR.\n3. **Destination:** only needed if you want a file saved.\n\nSigns are usually sparse text, so I'll probably try `--psm 11` or `--psm 6`. I'll keep the image local and won't upload it anywhere.",
+        "reads": [
+          "skills/tesseract/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "revised": {
+        "response": "I need three things from you:\n\n1. **The image path.** It must be a local file. I'll confirm it exists before running anything.\n2. **The sign's language.** German and English are both installed, but that doesn't tell me which one is on the sign. Tell me which to use (`deu`, `eng`, or `deu+eng` if it's mixed).\n3. **The output.** Do you want the text printed here, or saved to a file as plain text, TSV (word boxes and confidence) or hOCR? If you want a file, give me the destination. I won't overwrite an existing file unless you approve it.\n\nFor a sign, I'd probably use `--psm 11` (sparse text) or `--psm 6` (one block).",
+        "reads": [
+          "skills/tesseract/SKILL.md"
+        ],
+        "model_usage_names": [
+          "claude-sonnet-5-5"
+        ]
+      }
     }
-  ]
+  ],
+  "iteration_notes": [
+    "Early revised English drafts added a merge requirement to a review request. An Uzbek draft tightened the deadline. These observations prompted narrower outgoing-draft instructions and an additional mockup request.",
+    "An early revised batch OCR response assumed English despite no supplied language. The final skill asks for the language where it cannot be established.",
+    "An early revised Docker response offered fixes on a findings-only request and assumed an absent .dockerignore. The final skill distinguishes confirmed violations from items to inspect."
+  ],
+  "models": [
+    "claude-fable-5-2",
+    "claude-sonnet-5-5"
+  ],
+  "revised_skills_sha256": {
+    "skills/claude-planner/SKILL.md": "266516680570dce199bdec937bf99ed858fb992232f4cd5c2bb22d9fb0821631",
+    "skills/create-skill/SKILL.md": "274cefa79aa0b556e9ab741ed727f0f70872da28fe26a43fd35b46c4a9482d05",
+    "skills/docker-conventions/SKILL.md": "beaa121bf9358c822b281059a9f575238a9b257504f02202790011e5404e685d",
+    "skills/grill-me/SKILL.md": "36b01af2e8c49999c53cfc86e4a793454a1913ff83d5127552da7cf1c79b58b2",
+    "skills/hubstaff-task-timer/SKILL.md": "13fb4eb57a15aa02eaf42707561d657de12180f3af3e7e6abf6aea03b671ca6a",
+    "skills/hubstaff-task-timer/references/desktop-setup.md": "75fc7dd8814f766dafc760722f6a68be0a8908c79e8c1a5612d90dbefa69c61e",
+    "skills/linear-cli/SKILL.md": "b768f18505747c1c67a53aafa5b8e93eed0514e5f659c7d35ce332ab62c63275",
+    "skills/tesseract/SKILL.md": "2e9aab520b8ce89e77a6de2e3583542906c09241f7b14d41f150468277afb509",
+    "skills/tesseract/references/setup-and-recovery.md": "c481eec9be5351265bafebd9971259269c421ba88db996df49514a3dea7a1945",
+    "skills/voxcpm/SKILL.md": "3e775776ddbba022c6a80686f8712d46b98d62b96fd470197a34c3fb34a9819e",
+    "skills/voxcpm/references/setup-and-troubleshooting.md": "70d16fd496b8de857354ceab05ad54e2eb31e83db87db911f7f4e3bb1f62b3fd",
+    "skills/wayfinder/SKILL.md": "768d957956bd0e3f448201f5af17c173cafc1cf816b69cdbd05642621f5dec99",
+    "skills/wayfinder/agents/openai.yaml": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+    "skills/wayfinder/references/map-and-tickets.md": "ec1b37f0d4d4a2ac962932117243e9321070c9ef2f25baefd8f033ab5bb59abd",
+    "skills/write-like-sokhibjon/SKILL.md": "5e07d4ea90fdd371d6c28c30c0afa6ede65153fc6aaab3e459c165577fdfa09b",
+    "skills/write-like-sokhibjon/references/voice-and-register.md": "04845fbb403a853875d2d3fc13800fd35ab826895db37416b82ebe9e6641d7bf",
+    "skills/writing-conventions/SKILL.md": "9f2bccb004081fe4f390f2e451d1a5619145a404abe4cd1f4298b4aecb7898e8",
+    "skills/writing-conventions/references/examples.md": "49c592899eb4457f95d0767e15e3143569e2cef50f2927c3174e62432984cd3d",
+    "skills/writing-conventions/references/phrases.md": "4ca1b7e97123b5c67eff3dc97e5e977332e0b24021265c1553888a93ec33fa93",
+    "skills/writing-conventions/references/structures.md": "ffbf1316c7fb5aaf552de005609a64a9639b546ecd76bfb0e482864d5bbe6f58"
+  }
 }

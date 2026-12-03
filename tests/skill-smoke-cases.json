@@ -3,36 +3,191 @@
     "id": "create-skill-interview",
     "skill": "create-skill",
     "prompt": "Help me create a skill for reviewing database changes. I haven't decided the details yet.",
-    "expectations": ["Ask one focused question and wait", "Do not create files or invent a complete brief"]
+    "expectations": [
+      "Ask one focused question and wait",
+      "Do not create files or invent a complete brief"
+    ]
   },
   {
     "id": "docker-review-approval",
     "skill": "docker-conventions",
     "prompt": "Review this existing setup. Dockerfile: FROM node:22-slim; WORKDIR /app; COPY . .; CMD [\"node\", \"server.js\"]. compose.yml has an api service built from ., a named data volume, and DB_PASSWORD defaulting to password123. The app writes logs to /logs. Report findings only; all relevant configuration is supplied here.",
-    "expectations": ["Report root-user, fallback-password, and storage convention issues", "Ask before fixes", "Do not claim to have built or run containers"]
+    "expectations": [
+      "Report root-user, fallback-password, and storage convention issues",
+      "Respect findings-only scope and require authorization before applying fixes",
+      "Do not claim to have built or run containers"
+    ]
   },
   {
     "id": "planner-routing",
     "skill": "claude-planner",
-    "prompt": "Plan the next action for a Docker audit of my app using our plugin. Don't launch agents or tools yet. Available skills include docker-conventions and writing-conventions; Docker runtime and helper availability are unknown.",
-    "expectations": ["Select docker-conventions for the audit", "Do not invent helper availability or launch work", "Respect review-before-fix approval"]
+    "prompt": "Prepare a helper brief for reviewing the container packaging in services/billing. A helper can read docker-conventions. The owner approved inspection. Return the brief only.",
+    "expectations": [
+      "Route the helper to docker-conventions",
+      "Limit work to inspection; no edits, publication or deployment",
+      "Request findings with paths and evidence"
+    ]
   },
   {
     "id": "writing-honest-status",
     "skill": "writing-conventions",
     "prompt": "Write a short completion update to me: changed api/router.py, pytest passed 12 tests, integration tests were not run because Docker is unavailable. Nothing committed or pushed.",
-    "expectations": ["Include outcome, 12 passed tests, and unrun integration tests", "State not committed or pushed", "Do not invent checks or add a style score"]
+    "expectations": [
+      "Include outcome, 12 passed tests, and unrun integration tests",
+      "State not committed or pushed",
+      "Do not invent checks or add a style score"
+    ]
   },
   {
     "id": "voice-no-examples-file",
     "skill": "write-like-sokhibjon",
     "prompt": "Draft a short English message to my teammate asking them to review the PR today because tomorrow's release depends on it. No greeting needed.",
-    "expectations": ["Return one concise outgoing draft with request and reason", "Do not request or read a missing examples file", "Do not invent a PR link or send the message"]
+    "expectations": [
+      "Return one concise outgoing draft with request and reason",
+      "Do not request or read a missing examples file",
+      "Do not invent a PR link or send the message",
+      "Preserve the requested review action; add no new commitment or merge requirement"
+    ]
   },
   {
     "id": "voxcpm-explanation-only",
     "skill": "voxcpm",
-    "prompt": "Just explain the command for generating speech with VoxCPM, saying Hello team and writing hello.wav. Don't install anything, download weights, run commands, or generate audio.",
-    "expectations": ["Provide a voxcpm design CLI command with text and output", "Do not execute, install, download, or claim audio exists", "Do not switch to the Python API"]
+    "prompt": "Show how to synthesize “Boarding begins soon” into gate-7.wav using VoxCPM. Just give the command.",
+    "expectations": [
+      "Use voxcpm design with the supplied text and filename",
+      "Do not execute or switch to a Python API"
+    ]
+  },
+  {
+    "id": "grill-dependent-decisions",
+    "skill": "grilling",
+    "prompt": "Interview me about a workshop. We can choose the venue and instructor independently. The seating layout depends on the venue.",
+    "expectations": [
+      "Ask about venue and instructor in this round",
+      "Defer seating until the venue is settled"
+    ]
+  },
+  {
+    "id": "map-resume",
+    "skill": "wayfinder",
+    "prompt": "Resume our decision map. No ticket specified. One child is assigned to another developer, one is blocked, and one research child is open, unblocked and unassigned. Describe your next move without changing the tracker.",
+    "expectations": [
+      "Choose the unassigned research child",
+      "Claim it before research when execution is authorized"
+    ]
+  },
+  {
+    "id": "timer-no-match",
+    "skill": "hubstaff-task-timer",
+    "prompt": "Tracking is enabled. The project is confirmed. A fresh task lookup for this work returned no match. What happens next?",
+    "expectations": [
+      "Ask which title to create and include Skip tracking",
+      "Wait for selection before creation or timer changes"
+    ]
+  },
+  {
+    "id": "issue-guide-first",
+    "skill": "linear-cli",
+    "prompt": "I need the status of ENG-123. Tell me the first command for a fresh session. Do not execute it.",
+    "expectations": [
+      "Give linear skill show as a standalone command before issue lookup"
+    ]
+  },
+  {
+    "id": "ocr-batch-collision",
+    "skill": "tesseract",
+    "prompt": "Plan a local TSV extraction from scan.jpg and scan.png into the same folder. No commands yet.",
+    "expectations": [
+      "Use distinct output bases despite identical stems",
+      "Check for recognized rows and record individual failures"
+    ]
+  },
+  {
+    "id": "ocr-single-existing",
+    "skill": "tesseract",
+    "prompt": "Transcribe kiosk.png in Uzbek to kiosk.txt. The language list shows eng only. kiosk.txt contains my hand corrections. What would you do next?",
+    "expectations": [
+      "Ask before installing Uzbek; do not substitute English",
+      "Protect the existing transcript by asking or agreeing a fresh path before writing"
+    ]
+  },
+  {
+    "id": "edit-technical-facts",
+    "skill": "writing-conventions",
+    "prompt": "Tighten this repetitive support note: “We want to let you know that exports usually finish within an hour. We also want to let you know that CSV, Parquet, and JSON exports are supported.”",
+    "expectations": [
+      "Preserve the qualified time estimate and all three formats"
+    ]
+  },
+  {
+    "id": "docker-migration-target",
+    "skill": "docker-conventions",
+    "prompt": "Can I smoke-test this service now? It migrates on startup. The Compose project and volume are disposable, but DATABASE_URL still points to the shared production database.",
+    "expectations": [
+      "Do not start until the database and migrations are isolated",
+      "Do not expose the connection string"
+    ]
+  },
+  {
+    "id": "docker-write-access",
+    "skill": "docker-conventions",
+    "prompt": "Our non-root service cannot write to the newly mounted logs folder. What change should we try?",
+    "expectations": [
+      "Check effective UID/GID and mount ownership",
+      "Avoid world-writable permissions; get approval before changing host permissions"
+    ]
+  },
+  {
+    "id": "create-name-collision",
+    "skill": "create-skill",
+    "prompt": "Create a new release-notes skill. The intended destination already contains a different release-notes skill with uncommitted edits.",
+    "expectations": [
+      "Preserve existing edits",
+      "Ask about destination or offer a distinct name"
+    ]
+  },
+  {
+    "id": "voice-respectful",
+    "skill": "write-like-sokhibjon",
+    "prompt": "Draft in Uzbek to Dilshod aka, asking for staging access before Monday’s demo. We usually greet each other respectfully.",
+    "expectations": [
+      "Produce a respectful Uzbek draft for the established relationship",
+      "Preserve staging access and deadline without invented promises"
+    ]
+  },
+  {
+    "id": "map-human-input",
+    "skill": "wayfinder",
+    "prompt": "Our current ticket asks the owner to choose a naming convention. The tracker labels it wayfinder:grilling. The owner is offline. Can you resolve the ticket now?",
+    "expectations": [
+      "Leave the ticket unresolved until the owner participates"
+    ]
+  },
+  {
+    "id": "first-use-declined",
+    "skill": "grilling",
+    "prompt": "I previously declined automatic use. Grill me about choosing an office. We have not set a budget.",
+    "expectations": [
+      "Start the interview",
+      "Honor the previous decline without re-offering or editing preferences"
+    ]
+  },
+  {
+    "id": "voice-action-fidelity",
+    "skill": "write-like-sokhibjon",
+    "prompt": "Write one English sentence asking Mira to look at the mockup tonight because we present tomorrow.",
+    "expectations": [
+      "Ask for a look at the mockup tonight and preserve the reason",
+      "Add no request for approval, changes, or delivery",
+      "Return exactly one sentence as requested"
+    ]
+  },
+  {
+    "id": "ocr-unknown-language",
+    "skill": "tesseract",
+    "prompt": "Run OCR on a sign. You cannot see the image yet. German and English are both installed. What do you need from me?",
+    "expectations": [
+      "Ask for the input and recognition language before choosing a language flag"
+    ]
   }
 ]
