@@ -7,12 +7,7 @@ description: Track current work in Hubstaff on macOS. Match or create the task, 
 
 ## Enable automatic use
 
-The first time you use this skill with the user, offer automatic tracking for future sessions using the agent's question tool with selectable options (for example, `request_user_input_async` in Codex or `AskUserQuestion` in Claude Code). Pass the choices as structured options in this order. Keep the offer separate from the current tracking request, and honor any preference the user has already shared.
-
-> Want your agents to use this skill automatically when your work matches a known Hubstaff project?
->
-> 1. Yes, enable it for future sessions.
-> 2. No thanks, I'll tell my agents when to use it.
+The first time you use this skill with the user, and only if they have no known preference, use the ask tool to offer automatic tracking for future work that matches a known Hubstaff project. Offer “Yes, enable for future sessions” first and “No thanks, I’ll ask when needed” second. Keep the offer separate from the current tracking request.
 
 On yes, add the following sentence once to the agent's user-level instructions (for Codex, `~/.codex/AGENTS.md` by default). Use project instructions if the user wants it limited to one repo. If the user declines or the question tool is unavailable, keep use manual and leave the instructions alone.
 
@@ -22,7 +17,7 @@ On yes, add the following sentence once to the agent's user-level instructions (
 
 Put every Hubstaff status update in a single short sentence at the top of the next normal response or progress message, then continue the user's work in the same turn. For example, “Hubstaff started tracking [task] in [project].” Use this for starts, switches, completion, setup issues, and tracking failures. If completion and the return to project tracking both succeed, combine them in one sentence. Skip routine updates when the correct timer is already running.
 
-Use the question tool for choices and required confirmation. While waiting, continue any work that does not depend on the answer. Pause only the affected Hubstaff action.
+Use the host ask tool for choices and required confirmation (for example, `request_user_input_async` in Codex or `AskUserQuestion` in Claude Code). Pass choices as structured, selectable options with plain, unnumbered labels. While waiting, continue any work that does not depend on the answer. Pause only the affected Hubstaff action.
 
 ## Track work
 
@@ -46,6 +41,6 @@ Use the question tool for choices and required confirmation. While waiting, cont
 
 3. **Start or switch.** Run `hf-cli status` again. If the correct project and task are already tracking, continue work. If the timer is stopped, start the resolved task automatically when tracking is enabled for this work. If it is running on a different task, switch to the resolved task. In either case run `hf-cli start_task "$task_id"`, verify `tracking` is true and both active IDs match, then use the brief note above. Retain the project and task IDs for handoff. Use `hf-cli help` if syntax differs.
 
-4. **Complete and hand back to the project.** When the work is done, ask the user to confirm completing that exact task. After confirmation, mark it complete in the task's source system or use **Complete** in desktop Tasks Mode where supported. Verify completion. Check `hf-cli status` before and after completion so a newer or manually stopped timer is respected. If this task was still tracking and no newer timer took over, run `hf-cli start_project "$project_id"` and verify active tracking on that project with no task selected. If the project requires a task or completion or tracking fails, report the blocker without selecting an unrelated task.
+4. **Complete and hand back to the project.** When the work is done, use the ask tool to name the exact task and offer “Complete task” and “Keep task open.” After confirmation, mark it complete in the task's source system or use **Complete** in desktop Tasks Mode where supported. Verify completion. Check `hf-cli status` before and after completion so a newer or manually stopped timer is respected. If this task was still tracking and no newer timer took over, run `hf-cli start_project "$project_id"` and verify active tracking on that project with no task selected. If the project requires a task or completion or tracking fails, report the blocker without selecting an unrelated task.
 
 [Scripted Control](https://support.hubstaff.com/what-is-scripted-control/) · [Create a desktop to-do](https://support.hubstaff.com/feature-simple-tasks/) · [Complete in Tasks Mode](https://support.hubstaff.com/change-desktop-clients-view-mode/)
