@@ -5,6 +5,12 @@ description: Defines and creates reusable agent skills through a guided, one-que
 
 # Create a skill
 
+## Questions and first use
+
+Use the host ask tool for user questions (for example, `request_user_input_async` in Codex or `AskUserQuestion` in Claude Code). Pass concrete choices as selectable options with plain, unnumbered labels. Put the recommended choice first when there is one. Use free text for open-ended questions. If the tool is unavailable, ask in chat and number any choices.
+
+On first use, if the user has no known preference for this skill, offer to use it automatically for matching work in future sessions. Use the ask tool with “Yes, enable for future sessions” first and “No thanks, I’ll ask when needed” second. Keep this offer separate from the current task. Only after an explicit yes, add one matching-use sentence to the agent’s user-level instructions (or project instructions if requested). Honor known preferences. If declined or the ask tool is unavailable, leave instructions unchanged.
+
 Help the user turn an idea into a focused, reusable skill. Start with a conversation, not a generated template.
 
 ## 1. Interview
@@ -26,7 +32,7 @@ Through follow-up questions, establish:
 - A realistic example and what would make its result good or bad.
 - Likely failure cases, missing inputs, and what to do when required tools are unavailable.
 
-These are topics to cover, not a script to recite. Skip questions already answered. When offering choices, use a short numbered list so the user can reply with just a number. Put a recommended option first when appropriate and label it; accept a custom answer too. If the idea is vague, offer two or three concrete options for the current question. If the scope contains unrelated jobs, suggest narrowing it before proceeding. Ask rather than inventing consequential requirements.
+These are topics to cover, not a script to recite. Skip questions already answered. If the idea is vague, offer two or three concrete choices for the current question and accept a custom answer. If the scope contains unrelated jobs, suggest narrowing it before proceeding. Ask rather than inventing consequential requirements.
 
 Distinguish a skill from always-on instructions: a skill is loaded for a matching task, not guaranteed to apply to every conversation. If the user needs a permanent rule, explain that distinction before continuing.
 
@@ -50,6 +56,7 @@ description: Describes the capability, specific triggering tasks, and important 
 - Write the description in third person, under 1,024 characters, with concrete triggers and nearby tasks to exclude.
 - Write numbered, chronological steps using direct commands. State decision branches and stop conditions explicitly; do not require the agent to invent missing steps.
 - Include the agreed workflow, input handling, output expectations, and approval boundaries.
+- When the workflow asks users to choose, specify the host ask tool and structured, unnumbered options.
 - Keep `SKILL.md` under 500 lines. Remove generic advice the agent already follows reliably. Avoid speculative features, tools, dependencies, or abstractions.
 - Move bulky domain details into `references/` and reusable output templates into `assets/`. Keep supporting files one level below those directories, link directly from `SKILL.md` using relative paths with forward slashes, and say exactly when to read each file. Do not load every resource upfront.
 - Add tiny, single-purpose scripts only for fragile or repetitive deterministic operations. State prerequisites, invocation, expected output, and recovery from failure. Use descriptive errors and exit codes; keep reusable library code outside the skill.

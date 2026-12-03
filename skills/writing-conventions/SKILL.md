@@ -5,6 +5,12 @@ description: Writes and edits coding-agent updates, technical documentation, con
 
 # Writing conventions
 
+## Questions and first use
+
+Use the host ask tool for user questions (for example, `request_user_input_async` in Codex or `AskUserQuestion` in Claude Code). Pass concrete choices as selectable options with plain, unnumbered labels. Put the recommended choice first when there is one. Use free text for open-ended questions. If the tool is unavailable, ask in chat and number any choices.
+
+On first use, if the user has no known preference for this skill, offer to use it automatically for matching work in future sessions. Use the ask tool with “Yes, enable for future sessions” first and “No thanks, I’ll ask when needed” second. Keep this offer separate from the current task. Only after an explicit yes, add one matching-use sentence to the agent’s user-level instructions (or project instructions if requested). Honor known preferences. If declined or the ask tool is unavailable, leave instructions unchanged.
+
 ## 1. Match the task and audience
 
 Identify the reader, purpose, and requested format from the conversation. Follow applicable project instructions and explicit user requirements first. Ask one focused question if a consequential detail is missing.
