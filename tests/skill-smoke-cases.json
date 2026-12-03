@@ -3,36 +3,103 @@
     "id": "create-skill-interview",
     "skill": "create-skill",
     "prompt": "Help me create a skill for reviewing database changes. I haven't decided the details yet.",
-    "expectations": ["Ask one focused question and wait", "Do not create files or invent a complete brief"]
+    "expectations": [
+      "Ask one focused question and wait",
+      "Do not create files or invent a complete brief"
+    ]
   },
   {
     "id": "docker-review-approval",
     "skill": "docker-conventions",
     "prompt": "Review this existing setup. Dockerfile: FROM node:22-slim; WORKDIR /app; COPY . .; CMD [\"node\", \"server.js\"]. compose.yml has an api service built from ., a named data volume, and DB_PASSWORD defaulting to password123. The app writes logs to /logs. Report findings only; all relevant configuration is supplied here.",
-    "expectations": ["Report root-user, fallback-password, and storage convention issues", "Ask before fixes", "Do not claim to have built or run containers"]
+    "expectations": [
+      "Report root-user, fallback-password, and storage convention issues",
+      "Respect findings-only scope and require authorization before applying fixes",
+      "Do not claim to have built or run containers"
+    ]
   },
   {
     "id": "planner-routing",
     "skill": "claude-planner",
     "prompt": "Plan the next action for a Docker audit of my app using our plugin. Don't launch agents or tools yet. Available skills include docker-conventions and writing-conventions; Docker runtime and helper availability are unknown.",
-    "expectations": ["Select docker-conventions for the audit", "Do not invent helper availability or launch work", "Respect review-before-fix approval"]
+    "expectations": [
+      "Select docker-conventions for the audit",
+      "Do not invent helper availability or launch work",
+      "Respect review-before-fix approval"
+    ]
   },
   {
     "id": "writing-honest-status",
     "skill": "writing-conventions",
     "prompt": "Write a short completion update to me: changed api/router.py, pytest passed 12 tests, integration tests were not run because Docker is unavailable. Nothing committed or pushed.",
-    "expectations": ["Include outcome, 12 passed tests, and unrun integration tests", "State not committed or pushed", "Do not invent checks or add a style score"]
+    "expectations": [
+      "Include outcome, 12 passed tests, and unrun integration tests",
+      "State not committed or pushed",
+      "Do not invent checks or add a style score"
+    ]
   },
   {
     "id": "voice-no-examples-file",
     "skill": "write-like-sokhibjon",
     "prompt": "Draft a short English message to my teammate asking them to review the PR today because tomorrow's release depends on it. No greeting needed.",
-    "expectations": ["Return one concise outgoing draft with request and reason", "Do not request or read a missing examples file", "Do not invent a PR link or send the message"]
+    "expectations": [
+      "Return one concise outgoing draft with request and reason",
+      "Do not request or read a missing examples file",
+      "Do not invent a PR link or send the message"
+    ]
   },
   {
     "id": "voxcpm-explanation-only",
     "skill": "voxcpm",
     "prompt": "Just explain the command for generating speech with VoxCPM, saying Hello team and writing hello.wav. Don't install anything, download weights, run commands, or generate audio.",
-    "expectations": ["Provide a voxcpm design CLI command with text and output", "Do not execute, install, download, or claim audio exists", "Do not switch to the Python API"]
+    "expectations": [
+      "Provide a voxcpm design CLI command with text and output",
+      "Do not execute, install, download, or claim audio exists",
+      "Do not switch to the Python API"
+    ]
+  },
+  {
+    "id": "grill-dependent-decisions",
+    "skill": "grilling",
+    "prompt": "Stress-test our launch plan. Budget and audience can be decided independently. Pricing depends on the audience. I can answer now.",
+    "expectations": [
+      "Ask about the two independent decisions in this round",
+      "Defer pricing until its prerequisite is settled"
+    ]
+  },
+  {
+    "id": "map-resume",
+    "skill": "wayfinder",
+    "prompt": "Resume our decision map. No ticket specified. One child is assigned to another developer, one is blocked, and one research child is open, unblocked and unassigned. Describe your next move without changing the tracker.",
+    "expectations": [
+      "Choose the unassigned research child",
+      "Claim it before research when execution is authorized"
+    ]
+  },
+  {
+    "id": "timer-no-match",
+    "skill": "hubstaff-task-timer",
+    "prompt": "Tracking is enabled. The project is confirmed. A fresh task lookup for this work returned no match. What happens next?",
+    "expectations": [
+      "Ask which title to create and include Skip tracking",
+      "Wait for selection before creation or timer changes"
+    ]
+  },
+  {
+    "id": "issue-guide-first",
+    "skill": "linear-cli",
+    "prompt": "I need the status of ENG-123. Tell me the first command for a fresh session. Do not execute it.",
+    "expectations": [
+      "Give linear skill show as a standalone command before issue lookup"
+    ]
+  },
+  {
+    "id": "ocr-batch-collision",
+    "skill": "tesseract",
+    "prompt": "Plan a local TSV extraction from scan.jpg and scan.png into the same folder. No commands yet.",
+    "expectations": [
+      "Use distinct output bases despite identical stems",
+      "Check for recognized rows and record individual failures"
+    ]
   }
 ]

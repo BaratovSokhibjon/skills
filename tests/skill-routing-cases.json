@@ -1,0 +1,65 @@
+[
+  {
+    "prompt": "Coordinate Codex and OpenCode to implement and review independent parts of this change.",
+    "expected": "claude-planner"
+  },
+  {
+    "prompt": "Turn our weekly review workflow into a reusable agent skill.",
+    "expected": "create-skill"
+  },
+  {
+    "prompt": "Audit this Compose file against my container conventions.",
+    "expected": "docker-conventions"
+  },
+  {
+    "prompt": "Challenge the assumptions behind my launch plan in an interview.",
+    "expected": "grilling"
+  },
+  {
+    "prompt": "Track this work on the desktop timer under the matching Hubstaff task.",
+    "expected": "hubstaff-task-timer"
+  },
+  {
+    "prompt": "Look up issue ENG-123 and its latest comment.",
+    "expected": "linear-cli"
+  },
+  {
+    "prompt": "Extract word boxes and confidence scores from a folder of screenshots using local OCR.",
+    "expected": "tesseract"
+  },
+  {
+    "prompt": "Generate a WAV with VoxCPM using this reference recording.",
+    "expected": "voxcpm"
+  },
+  {
+    "prompt": "Map the decisions for our quarter-long migration as linked tracker tickets across sessions.",
+    "expected": null,
+    "reason": "Wayfinder requires explicit invocation."
+  },
+  {
+    "prompt": "Draft a message in my voice asking my teammate to review this today.",
+    "expected": "write-like-sokhibjon"
+  },
+  {
+    "prompt": "Write a completion report with the files changed and checks run.",
+    "expected": "writing-conventions"
+  },
+  {
+    "prompt": "Compare microphone stands for a desk.",
+    "expected": null
+  },
+  {
+    "prompt": "Explain the difference between a PNG and JPEG.",
+    "expected": null
+  },
+  {
+    "prompt": "Help me write to my manager in Uzbek asking for access.",
+    "expected": "write-like-sokhibjon",
+    "held_out": true
+  },
+  {
+    "prompt": "We already know the implementation. Explain how to calculate the median of a list.",
+    "expected": null,
+    "held_out": true
+  }
+]
