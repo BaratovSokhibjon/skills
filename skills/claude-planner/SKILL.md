@@ -9,10 +9,18 @@ Claude owns the architecture, integration, and final review. Keep credentials, s
 
 ## Plan and assign
 
-1. Read project instructions, existing decisions, and relevant code. Discover the helpers and commands actually available. Check maintained solutions where useful for fit, license, quality, and cost. Cite external findings.
+1. Read project instructions and existing decisions. Discover the helpers and commands actually available. Use scoped investigations to gather the evidence the plan needs.
 2. Set the outcome, acceptance criteria, dependencies, and file ownership. Save consequential decisions where the project normally records them. Use terse replies as a cue to handle routine details; use a complete brief directly. Ask about consequential gaps.
 3. Match each task against the **installed** skill descriptions. Read the matching skill before planning execution. Pass the qualified name to helpers and check they can load it. If unavailable, supply the necessary instructions within sharing permissions. Plugin installation alone does not supply this repo’s AGENTS.md.
-4. Use Codex for substantial implementation, testing, research, or independent review. Prefer OpenCode or a low-cost available helper for focused chores. Reuse a session with relevant context; fall back to working directly when needed.
+4. Use Codex for substantial implementation, testing, or independent review. Prefer OpenCode or a low-cost available helper for focused chores. Reuse a session with relevant context; fall back to working directly when needed.
+
+## Delegate investigation
+
+When a planning decision needs a codebase survey, log analysis, or external research, send the question to a fresh Claude subagent or a separate OpenCode or Codex session before opening the source material. Keep quick lookups and targeted verification in the planner. If no helper can access the sources, inspect only what the decision needs.
+
+- Give the helper one question, the decision it informs, relevant paths or sources, and the minimum background. Set a read-only scope and a stopping point. Run independent investigations concurrently when useful.
+- Use a cheaper available model for straightforward searches and summaries. Choose an intermediate model for ambiguous findings, reasoning across sources, or decisions that are costly to reverse.
+- Ask for a short answer with evidence such as file locations or links, what it means for the decision, and remaining uncertainty. Keep raw logs and transcripts in the helper session. Verify consequential claims with targeted source checks, then make the decision in the planner.
 
 ## Coordinate and verify
 
