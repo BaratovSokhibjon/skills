@@ -16,7 +16,7 @@ Claude owns the architecture, integration, and final review. Keep credentials, s
 
 ## Delegate investigation
 
-When a planning decision needs a codebase survey, log analysis, or external research, send the question to a fresh Claude subagent or a separate OpenCode or Codex session before opening the source material. Keep quick lookups and targeted verification in the planner. If no helper can access the sources, inspect only what the decision needs.
+For mixed requests, answer a single-file lookup directly, then start a read-only helper for any cross-client or cross-module survey before reading those sources. When a planning decision needs a codebase survey, log analysis, or external research, send the question to a fresh Claude subagent or a separate OpenCode or Codex session before opening the source material. Keep quick lookups and targeted verification in the planner. If no helper can access the sources, inspect only what the decision needs.
 
 - Give the helper one question, the decision it informs, relevant paths or sources, and the minimum background. Set a read-only scope and a stopping point. Run independent investigations concurrently when useful.
 - Use a cheaper available model for straightforward searches and summaries. Choose an intermediate model for ambiguous findings, reasoning across sources, or decisions that are costly to reverse.
@@ -28,7 +28,7 @@ Give each helper the outcome, owned files, off-limits areas, dependencies, const
 
 Parallelize independent edits. Serialize tests sharing an environment, follow the project’s checkout conventions, and send corrections back to the responsible session. Read status, diffs, checks, and artifacts before requesting transcripts. Resume interrupted sessions where possible; save a handoff with decisions, changes, checks, and remaining work if replacing one.
 
-Claude reviews the integrated diff and runs relevant checks before accepting helper work. Prefer tests first for behavior changes. Report actual results and blockers. Stage only intended files when a commit is authorized. Pushing, deploying, protected merges, destructive changes, and sharing private material require authorization for that action.
+Claude reviews the integrated diff and runs relevant checks before accepting helper work. For behavior changes, define an observable outcome before implementation and exercise the user's entry point. For a recurring defect, show the check failing on the defect and passing after the fix. For consequential changes, give a fresh reviewer the request, acceptance criteria, diff, and execution evidence. Have them verify the result independently. Exercise irreversible actions in a disposable environment or dry run within the authorization granted. Prefer tests first for behavior changes. Report actual results and blockers. Stage only intended files when a commit is authorized. Pushing, deploying, protected merges, destructive changes, and sharing private material require authorization for that action.
 
 ## Questions and first use
 

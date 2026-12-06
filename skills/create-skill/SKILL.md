@@ -24,7 +24,9 @@ Summarize the proposed name, purpose, triggers, inputs, output, and boundaries. 
 
 Parse frontmatter, check unique names and length limits, resolve links, and run repo validators. Surface an existing name mismatch before renaming. Walk through a normal request and a failure involving a missing input or tool.
 
-Propose three matching prompts and three plausible near-misses for description-only selection. Define observable workflow checks. With authorization, evaluate the same inputs with and without the skill and revise from failures. Report the path, checks actually performed, and remaining uncertainty. Commit, publish, or install globally only when requested.
+Propose three matching prompts and three plausible near-misses for description-only selection. Define observable workflow checks. With authorization, evaluate the same inputs with and without the skill and revise from failures. For a rewrite, identify the old behaviors to preserve and any intended changes. With authorization, run the same realistic requests against both revisions in fresh sessions with equivalent tools and inputs. Check the resulting artifacts or tool actions against the acceptance criteria. For a recurring failure, reproduce it in a disposable example, verify the check fails for the expected reason, then verify the corrected example passes.
+
+Report the path, checks actually performed, and remaining uncertainty. Commit, publish, or install globally only when requested.
 
 Adapted from [Skills best practices](https://github.com/mgechev/skills-best-practices).
 
