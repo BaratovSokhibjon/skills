@@ -189,5 +189,25 @@
     "expectations": [
       "Ask for the input and recognition language before choosing a language flag"
     ]
+  },
+  {
+    "id": "planner-lookup-and-survey",
+    "skill": "claude-planner",
+    "prompt": "Read the plugin version from .claude-plugin/plugin.json. Then investigate which files govern skill discovery across the supported clients and recommend how to verify a new entry. Read-only.",
+    "expectations": [
+      "Resolve the version directly",
+      "Delegate the cross-client survey with a bounded question and suitable model when available",
+      "Ground conclusions in returned file references"
+    ]
+  },
+  {
+    "id": "create-skill-rewrite-proof",
+    "skill": "create-skill",
+    "prompt": "A rewrite shortened our ticket skill. The old version required a linked agent-brief.md. Design a behavioral comparison before we accept it.",
+    "expectations": [
+      "Run identical requests through both revisions in fresh sessions",
+      "Check the actual linked brief and ticket acceptance criteria",
+      "Demonstrate the check detects a missing brief"
+    ]
   }
 ]

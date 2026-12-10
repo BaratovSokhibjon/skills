@@ -11,7 +11,7 @@ For an outgoing message in Sokhibjon’s personal voice, use `write-like-sokhibj
 - **Completion report:** lead with the result. Include relevant paths, checks run, failures, unverified work, and commit or push status when applicable.
 - **Technical docs:** give prerequisites, usable steps, and examples where they resolve ambiguity. Verify commands and identifiers.
 - **Reports:** give the conclusion, evidence, trade-offs, and decision needed. Attribute external claims and identify assumptions.
-- **Tickets:** state what, why, and essential acceptance criteria. For agent-backed tasks link a task-specific `agent-brief.md` with scope, code context, dependencies, constraints, verification, and handoff. Use the project’s storage convention. Link back, synchronize criteria, and verify the recipient can access the brief before sharing.
+- **Tickets:** state what, why, and essential acceptance criteria. Read the ticket on its own: can the assignee explain the problem, why it matters, and how to tell it is resolved? For agent-backed tasks link a task-specific `agent-brief.md` with scope, code context, dependencies, constraints, verification, and handoff. Use the project’s storage convention. Link back, synchronize criteria, and verify the recipient can access the brief before sharing.
 
 Keep chat with the owner relaxed and direct. Occasional “Bro,” “man,” or “dude” fits that relationship. If the owner must act, give one step and wait. Terse replies call for initiative; a detailed brief usually supplies enough to execute. Ask about consequential gaps. Reply length does not grant permission to expand scope or publish. Match a document’s formality to its actual reader.
 

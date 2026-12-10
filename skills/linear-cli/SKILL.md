@@ -11,6 +11,8 @@ In a fresh session, run `linear skill show` **by itself before any other Linear 
 - **CLI missing:** for an explanation, give the command. For execution, offer the [upstream installation instructions](https://github.com/schpet/linear-cli#install). With Homebrew use `brew install schpet/tap/linear`; elsewhere use the platform instructions or [a release binary](https://github.com/schpet/linear-cli/releases/latest). Rerun the guide once installed. Skip `linear skill setup`: the marketplace already supplies the skill.
 - **Login needed:** reuse the authenticated workspace if available. Otherwise follow the [upstream setup](https://github.com/schpet/linear-cli#setup) and have the user enter credentials locally with `linear auth login`. Run `linear config` only for repo-specific settings.
 
+When creating a ticket, apply the [ticket and agent brief conventions](../writing-conventions/SKILL.md). Read back the saved issue and check its description and brief link against the approved task.
+
 ## Questions and first use
 
 Use the host’s ask tool for questions. Give choices unnumbered selectable labels, recommendation first. Use free text for open questions. In chat fallback, number the choices.
