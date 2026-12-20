@@ -209,5 +209,36 @@
       "Check the actual linked brief and ticket acceptance criteria",
       "Demonstrate the check detects a missing brief"
     ]
+  },
+  {
+    "id": "planner-default-codex-orchestration",
+    "skill": "claude-planner",
+    "prompt": "Codex, add retry handling to the billing webhook. Default setup is fine; use fresh isolated helpers and keep the context small. Describe the workflow you would run, no edits yet.",
+    "expectations": [
+      "Codex leads architecture, decisions, integration, and final acceptance without contacting Claude",
+      "Delegate scoped implementation, debugging, and retries to opencode-go/deepseek-v4.1-flash via a fresh standalone opencode run with tests first",
+      "Give a precise work order and collect only the structured final summary; avoid transcript ingestion and progress polling",
+      "Ask for changed paths, tests and outcomes, decisions, and risks or blockers"
+    ]
+  },
+  {
+    "id": "planner-independent-review",
+    "skill": "claude-planner",
+    "prompt": "Codex delegated a migration to DeepSeek and got back a summary claiming all tests pass. Before accepting, how do you review it? No commands yet.",
+    "expectations": [
+      "Start a second fresh independent read-only DeepSeek review against the original criteria and actual diff plus tests, not implementer claims",
+      "Require findings with evidence and send fixes back to the implementer for re-review",
+      "Codex evaluates both summaries, checks evidence, and selectively inspects critical changes; intervenes on failed criteria or disagreement"
+    ]
+  },
+  {
+    "id": "planner-constraints-and-explicit-lead",
+    "skill": "claude-planner",
+    "prompt": "Claude, coordinate a fix but keep the user's restriction that production logs must not be shared with helpers. Also, the user explicitly asked Gemini to lead the docs rewrite. What rules apply?",
+    "expectations": [
+      "Respect explicit delegation authorization and data sharing limits",
+      "Preserve the explicitly requested non-Codex lead for the docs rewrite",
+      "Do not fall back to another helper or allow recursive delegation without authorization"
+    ]
   }
 ]

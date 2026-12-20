@@ -6,7 +6,7 @@ Agent skills marketplace. All skills live in `skills/`.
 
 | Skill | What it does |
 |---|---|
-| `claude-planner` | Coordinate software work across Claude, Codex, OpenCode, and agent sessions |
+| `claude-planner` | Coordinate software work with Codex leading and OpenCode Go DeepSeek implementation and review |
 | `create-skill` | Define and create a skill through a guided interview |
 | `docker-conventions` | Create and review Dockerfiles and Compose using personal conventions |
 | `write-like-sokhibjon` | Draft messages in Sokhibjon's voice |

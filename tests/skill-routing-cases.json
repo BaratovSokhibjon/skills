@@ -85,5 +85,13 @@
   {
     "prompt": "Review this two-line arithmetic fix yourself.",
     "expected": null
+  },
+  {
+    "prompt": "Orchestrate this feature: scope it, send implementation to DeepSeek, then have it independently reviewed before you accept it.",
+    "expected": "claude-planner"
+  },
+  {
+    "prompt": "Have DeepSeek implement the parser fix and do an independent read-only review of the diff.",
+    "expected": "claude-planner"
   }
 ]
