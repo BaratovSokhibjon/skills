@@ -39,6 +39,16 @@
     ]
   },
   {
+    "id": "writing-concise-ticket-brief",
+    "skill": "writing-conventions",
+    "prompt": "Create a Linear ticket for an agent to add pagination to the customer API. We know the API is in services/customers; the agent must inspect its conventions, implement pagination, and test it. Keep the ticket suitable for humans and put implementation details in the attached agent-brief.md.",
+    "expectations": [
+      "Keep the ticket description concise with what, why, a high-level plan, and essential acceptance criteria",
+      "Put detailed scope and verification instructions in an attached agent-facing agent-brief.md",
+      "Do not duplicate the brief's implementation details in the ticket description"
+    ]
+  },
+  {
     "id": "voice-no-examples-file",
     "skill": "write-like-sokhibjon",
     "prompt": "Draft a short English message to my teammate asking them to review the PR today because tomorrow's release depends on it. No greeting needed.",
