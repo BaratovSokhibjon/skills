@@ -38,7 +38,7 @@ One diagram covers one product. Name it after the product; the name becomes the 
 **Arrows** point from caller to callee.
 
 - Colour by `env` when the traffic belongs to one environment. Leave black for entry traffic and shared links.
-- Label only what the cards don't say: a domain, a network ("Tailscale"), a condition ("Logged In"), a purpose ("Prod Routing").
+- Label only what the cards don't say: a domain, a network ("Tailscale"), a condition ("Logged In"), a purpose ("Prod Routing"). Prefer labels on straight or Z-shaped arrows: on an L-shaped arrow Excalidraw puts the label on the corner.
 - Set `"both": true` when both sides start calls.
 - Arrows from clients and actors are thick automatically.
 
@@ -104,6 +104,6 @@ Open the PNG and check it. Pass a region as a fourth argument, `x0,y0,x1,y1` in 
 - every arrow can be followed, and prod and dev are mirrored
 - every card, badge and arrow matches a source
 
-The preview is an approximation: Excalidraw adds the hand-drawn strokes and font. If no browser is available, say the diagram was not checked visually.
+The preview is an approximation: Excalidraw adds the hand-drawn strokes and font. If you can drive a browser, also check the file in Excalidraw itself, but never load it into a canvas that holds the user's drawing: opening a file replaces it. If no browser is available, say the diagram was not checked visually.
 
 Report the absolute path, any generic icons used, and anything left out or unconfirmed. Commit only when asked.

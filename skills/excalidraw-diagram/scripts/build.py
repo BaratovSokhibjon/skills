@@ -15,6 +15,7 @@ COLUMN, ROW = 520, 302
 SIZES = {"service": (259, 223), "client": (284, 226), "actor": (134, 134)}
 GATEWAY_LENGTH, GATEWAY_DEPTH = 1092, 287
 ARROW_GAP = 6
+CHARACTER_WIDTH = 0.66
 SIDES = {"left": (-1, 0), "right": (1, 0), "top": (0, -1), "bottom": (0, 1)}
 OPPOSITE = {"left": "right", "right": "left", "top": "bottom", "bottom": "top"}
 NODE_KEYS = {"id", "kind", "title", "env", "icon", "icons", "at", "badges", "url", "overlay", "axis", "length"}
@@ -56,7 +57,7 @@ class Scene:
 
     def text(self, x, y, content, size, color, group, width=None, **extra):
         lines = content.split("\n")
-        w = width or max(map(len, lines)) * size * 0.54
+        w = width or max(map(len, lines)) * size * CHARACTER_WIDTH
         return self.add(
             "text", (x, y, w, len(lines) * size * 1.25), color, group,
             **{
@@ -245,16 +246,15 @@ def route(start, end, exit_side, enter_side, bend):
 def label_center(points):
     segments = list(zip(points, points[1:]))
     if len(segments) == 2:
-        a, b = max(segments, key=lambda s: abs(s[0][0] - s[1][0]) + abs(s[0][1] - s[1][1]))
-    else:
-        a, b = segments[len(segments) // 2]
+        return points[1]
+    a, b = segments[len(segments) // 2]
     return (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
 
 
 def label_box(edge, points):
     cx, cy = label_center(points)
     lines = edge["label"].split("\n")
-    w, h = max(map(len, lines)) * 20 * 0.54, len(lines) * 25
+    w, h = max(map(len, lines)) * 20 * CHARACTER_WIDTH, len(lines) * 25
     return cx - w / 2, cy - h / 2, w, h
 
 
@@ -270,10 +270,11 @@ def draw_edge(scene, edge, points, start, end, ports):
     local = [[x - x0, y - y0] for x, y in points]
     width = max(p[0] for p in local) - min(p[0] for p in local)
     height = max(p[1] for p in local) - min(p[1] for p in local)
+    fixed = [{"index": 2, "start": local[1], "end": local[2]}] if len(local) == 4 and "bend" in edge else None
     arrow = scene.add(
         "arrow", (x0, y0, width, height), edge["color"], [],
         strokeWidth=4 if edge["thick"] else 2, roughness=0 if edge["thick"] else 1,
-        points=local, lastCommittedPoint=None, elbowed=True, fixedSegments=None,
+        points=local, lastCommittedPoint=None, elbowed=True, fixedSegments=fixed,
         startIsSpecial=None, endIsSpecial=None,
         startArrowhead="arrow" if edge.get("both") else None, endArrowhead="arrow",
         startBinding=binding(start, edge["exit"], ports[0]), endBinding=binding(end, edge["enter"], ports[1]),
