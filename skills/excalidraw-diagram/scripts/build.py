@@ -87,7 +87,8 @@ class Scene:
 
 
 def icon_path(icon):
-    for path in [*sorted(ICONS.glob(f"{icon}.*")), Path(icon).expanduser()]:
+    bundled = [p for p in sorted(ICONS.iterdir()) if p.stem == icon]
+    for path in [*bundled, Path(icon).expanduser()]:
         if path.is_file() and path.suffix.lower() in MIME:
             return path
     known = ", ".join(sorted(p.stem for p in ICONS.iterdir()))
