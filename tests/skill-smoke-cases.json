@@ -120,6 +120,17 @@
     ]
   },
   {
+    "id": "writing-simplified-technical-english",
+    "skill": "writing-conventions",
+    "prompt": "Rewrite this as a completion report for the team: “The nightly export job, which had been failing intermittently since around Tuesday, should now probably be fixed after the retry limit was bumped from 3 to 5 in config/export.yml, although a full overnight run hasn't been observed yet.”",
+    "expectations": [
+      "Use active voice and simple tenses, with no sentence longer than 25 words",
+      "Keep the values 3 and 5, the path config/export.yml, and the approximate start day",
+      "State that the fix is not confirmed by a full overnight run",
+      "Do not claim ASD-STE100 compliance"
+    ]
+  },
+  {
     "id": "docker-migration-target",
     "skill": "docker-conventions",
     "prompt": "Can I smoke-test this service now? It migrates on startup. The Compose project and volume are disposable, but DATABASE_URL still points to the shared production database.",
