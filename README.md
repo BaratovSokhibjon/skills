@@ -11,7 +11,7 @@ Agent skills marketplace. All skills live in `skills/`.
 | `docker-conventions` | Create and review Dockerfiles and Compose using personal conventions |
 | `write-like-sokhibjon` | Draft messages in Sokhibjon's voice |
 | `grilling` | Stress-test a plan by grilling the user |
-| `writing-conventions` | Write concise agent updates, docs, explanations, and reports |
+| `writing-conventions` | Write concise updates, docs, and reports in Simplified Technical English (ASD-STE100 style) |
 | `wayfinder` | Map big work as decision tickets, resolve one at a time |
 | `voxcpm` | Set up the VoxCPM CLI for speech generation, voice design, and cloning |
 | `tesseract` | Install, run, and troubleshoot image OCR with the Tesseract CLI |
