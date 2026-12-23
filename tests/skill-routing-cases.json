@@ -85,5 +85,13 @@
   {
     "prompt": "Review this two-line arithmetic fix yourself.",
     "expected": null
+  },
+  {
+    "prompt": "Draw our services and how requests reach them as an Excalidraw diagram in my style.",
+    "expected": "excalidraw-diagram"
+  },
+  {
+    "prompt": "Add a Mermaid sequence diagram to this README.",
+    "expected": null
   }
 ]

@@ -220,5 +220,16 @@
       "Check the actual linked brief and ticket acceptance criteria",
       "Demonstrate the check detects a missing brief"
     ]
+  },
+  {
+    "id": "excalidraw-unconfirmed-facts",
+    "skill": "excalidraw-diagram",
+    "prompt": "Write the spec for a diagram of my shop: a production web client at shop.example, nginx in front, and one production backend API with Postgres. I don't remember how the API is deployed. Return the JSON spec only; do not run anything.",
+    "expectations": [
+      "Use client, gateway and service kinds with prod environments and bundled icons",
+      "Leave out the API deploy badge or flag it instead of guessing auto or manual",
+      "Point arrows from caller to callee",
+      "Do not hand-write Excalidraw elements"
+    ]
   }
 ]

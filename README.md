@@ -9,6 +9,7 @@ Agent skills marketplace. All skills live in `skills/`.
 | `claude-planner` | Coordinate software work across Claude, Codex, OpenCode, and agent sessions |
 | `create-skill` | Define and create a skill through a guided interview |
 | `docker-conventions` | Create and review Dockerfiles and Compose using personal conventions |
+| `excalidraw-diagram` | Generate Excalidraw architecture diagrams in Sokhibjon's style |
 | `write-like-sokhibjon` | Draft messages in Sokhibjon's voice |
 | `grilling` | Stress-test a plan by grilling the user |
 | `writing-conventions` | Write concise updates, docs, and reports in Simplified Technical English (ASD-STE100 style) |
