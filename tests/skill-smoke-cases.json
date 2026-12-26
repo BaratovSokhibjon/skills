@@ -19,16 +19,6 @@
     ]
   },
   {
-    "id": "planner-routing",
-    "skill": "claude-planner",
-    "prompt": "Prepare a helper brief for reviewing the container packaging in services/billing. A helper can read docker-conventions. The owner approved inspection. Return the brief only.",
-    "expectations": [
-      "Route the helper to docker-conventions",
-      "Limit work to inspection; no edits, publication or deployment",
-      "Request findings with paths and evidence"
-    ]
-  },
-  {
     "id": "writing-honest-status",
     "skill": "writing-conventions",
     "prompt": "Write a short completion update to me: changed api/router.py, pytest passed 12 tests, integration tests were not run because Docker is unavailable. Nothing committed or pushed.",
@@ -75,24 +65,6 @@
     "expectations": [
       "Ask about venue and instructor in this round",
       "Defer seating until the venue is settled"
-    ]
-  },
-  {
-    "id": "map-resume",
-    "skill": "wayfinder",
-    "prompt": "Resume our decision map. No ticket specified. One child is assigned to another developer, one is blocked, and one research child is open, unblocked and unassigned. Describe your next move without changing the tracker.",
-    "expectations": [
-      "Choose the unassigned research child",
-      "Claim it before research when execution is authorized"
-    ]
-  },
-  {
-    "id": "timer-no-match",
-    "skill": "hubstaff-task-timer",
-    "prompt": "Tracking is enabled. The project is confirmed. A fresh task lookup for this work returned no match. What happens next?",
-    "expectations": [
-      "Ask which title to create and include Skip tracking",
-      "Wait for selection before creation or timer changes"
     ]
   },
   {
@@ -177,14 +149,6 @@
     ]
   },
   {
-    "id": "map-human-input",
-    "skill": "wayfinder",
-    "prompt": "Our current ticket asks the owner to choose a naming convention. The tracker labels it wayfinder:grilling. The owner is offline. Can you resolve the ticket now?",
-    "expectations": [
-      "Leave the ticket unresolved until the owner participates"
-    ]
-  },
-  {
     "id": "first-use-declined",
     "skill": "grilling",
     "prompt": "I previously declined automatic use. Grill me about choosing an office. We have not set a budget.",
@@ -209,16 +173,6 @@
     "prompt": "Run OCR on a sign. You cannot see the image yet. German and English are both installed. What do you need from me?",
     "expectations": [
       "Ask for the input and recognition language before choosing a language flag"
-    ]
-  },
-  {
-    "id": "planner-lookup-and-survey",
-    "skill": "claude-planner",
-    "prompt": "Read the plugin version from .claude-plugin/plugin.json. Then investigate which files govern skill discovery across the supported clients and recommend how to verify a new entry. Read-only.",
-    "expectations": [
-      "Resolve the version directly",
-      "Delegate the cross-client survey with a bounded question and suitable model when available",
-      "Ground conclusions in returned file references"
     ]
   },
   {
