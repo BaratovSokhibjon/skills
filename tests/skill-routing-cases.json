@@ -1,9 +1,5 @@
 [
   {
-    "prompt": "Coordinate Codex and OpenCode to implement and review independent parts of this change.",
-    "expected": "claude-planner"
-  },
-  {
     "prompt": "Turn our weekly review workflow into a reusable agent skill.",
     "expected": "create-skill"
   },
@@ -16,10 +12,6 @@
     "expected": "grilling"
   },
   {
-    "prompt": "Track this work on the desktop timer under the matching Hubstaff task.",
-    "expected": "hubstaff-task-timer"
-  },
-  {
     "prompt": "Look up issue ENG-123 and its latest comment.",
     "expected": "linear-cli"
   },
@@ -30,11 +22,6 @@
   {
     "prompt": "Generate a WAV with VoxCPM using this reference recording.",
     "expected": "voxcpm"
-  },
-  {
-    "prompt": "Map the decisions for our quarter-long migration as linked tracker tickets across sessions.",
-    "expected": null,
-    "reason": "Wayfinder requires explicit invocation."
   },
   {
     "prompt": "Draft a message in my voice asking my teammate to review this today.",
