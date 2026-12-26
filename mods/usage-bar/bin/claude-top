@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Runs Claude Code under a strip fixed to the top of the terminal. The strip is
+# the status area of a private tmux server; the usage-bar mod fills it.
+# Anything that is not an interactive session goes straight to claude.
+set -u
+
+if [ "${1:-}" = "--usage-bar-inner" ]; then
+  shift; last="$1"; shift
+  # Background sessions draw the strip here, each while it is open.
+  case "${1:-}" in
+    agents | attach)
+      tmux set -g @open 1
+      tmux source-file -q "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/mods-data/usage-bar-list.conf"
+      ;;
+  esac
+  claude "$@"
+  code=$?
+  # What claude leaves on screen (the resume hint) goes with tmux: keep it.
+  tmux capture-pane -p >"$last/screen" 2>/dev/null
+  echo "$code" >"$last/code"
+  exit "$code"
+fi
+
+plain() { exec claude "$@"; }
+
+[ -t 0 ] && [ -t 1 ] && [ -z "${TMUX:-}" ] && command -v tmux >/dev/null || plain "$@"
+case "${1:-}" in
+  '' | -* | *' '* | agents | attach) ;;
+  *) plain "$@" ;; # a subcommand, such as `claude mcp`
+esac
+for arg in "$@"; do
+  case "$arg" in
+    -p | --print | --json | -v | --version | -h | --help | --bg | --background | --tmux | --tmux=*) plain "$@" ;;
+  esac
+done
+
+dir="$(cd "$(dirname "$0")" && pwd)"
+last="$(mktemp -d)" || plain "$@"
+export USAGE_BAR_SOCKET="claude-top-$$"
+trap 'rm -rf "$last" "${TMUX_TMPDIR:-/tmp}/tmux-$(id -u)/$USAGE_BAR_SOCKET"' EXIT
+
+tmux -L "$USAGE_BAR_SOCKET" -f "$dir/tmux.conf" new-session -c "$PWD" -- \
+  "$dir/claude-top" --usage-bar-inner "$last" "$@" >/dev/null
+[ -s "$last/screen" ] && awk 'NF{for(;b>0;b--)print "";print;next}{b++}' "$last/screen"
+exit "$(cat "$last/code" 2>/dev/null || echo 1)"
