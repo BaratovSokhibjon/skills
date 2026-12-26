@@ -1,0 +1,6 @@
+{
+  "name": "usage-bar",
+  "version": "0.13.1",
+  "description": "Model, effort, folder, session time, account, usage left, prompt cache time left and context used, in a strip fixed to the top of the terminal, with a small Clawd that acts out what the session is doing",
+  "types": "./types/index.d.ts"
+}

@@ -23,6 +23,14 @@ Agent skills marketplace. All skills live in `skills/`.
 | `grill-me` | Invoke the bundled `grilling` workflow explicitly |
 | `create-verification-skill` | Generate a project-local workflow that drives the real app and captures evidence |
 
+## Mods
+
+Claude Code mods live in `mods/`. They are not part of the skills plugin; each folder's README says how to install it.
+
+| Mod | What it does |
+|---|---|
+| [`usage-bar`](mods/usage-bar/README.md) | Show model, usage left, cache time and context in a strip at the top of the terminal |
+
 ## Upstream collections
 
 Use these upstream install paths to keep each collection’s skills, assets, and tooling together. The source links show the revisions reviewed for this registry.
